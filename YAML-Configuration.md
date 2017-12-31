@@ -38,10 +38,10 @@ tables:
 - {name: sys_user_group} 
 </pre>
 
-* [Action](#action)
-* [Created](#created)
-* [Filter](#filter)
-* [Name](#name)
-* [Since](#since)
-* [Target](#target)
-* [Truncate](#truncate)
+* [Action](Global Settings#action)
+* [Created](Global Settings#created)
+* [Filter](Global Settings#filter)
+* [Name](Global Settings#name)
+* [Since](Global Settings#since)
+* [Target](Global Settings#target)
+* [Truncate](Global Settings#truncate)
