@@ -1,6 +1,5 @@
-# This page is under construction
 ## Overview
-The configuration file is a YAML file. The file name is specified with a `-y` option on the command line as in this example:
+The YAML configuration file name is specified with a `-y` option on the command line as in this example:
 <pre>
 java -jar <i>jarfile</i> -p dev.profile -y users.yaml
 </pre>
