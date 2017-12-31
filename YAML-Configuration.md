@@ -35,13 +35,7 @@ tables:
 <pre>
 tables:
 - {name: sys_user}
-- {name: sys_user_group} 
+- {name: sys_user_group}
 </pre>
 
-* [[Global Settings#Action]]
-* [[Created](Global Settings#created)
-* [[Filter]](Global Settings#filter)
-* [[Name]](Global Settings#name)
-* [[Since]](Global Settings#since)
-* [[Target]](Global Settings#target)
-* [[Truncate]](Global Settings#truncate)
+Refer to [[Table Settings]] for additional details.
