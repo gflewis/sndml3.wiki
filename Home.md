@@ -6,6 +6,6 @@ This program is freely distributed software. You are welcome to redistribute and
 
 For a quick tutorial, please see [[Getting Started]].
 
-For a description of the YAML configuration file see [[Configuration]].
+For a description of the YAML configuration file see [[YAML Configuration]].
 
 For properties file settings see [[Connection Profile]].
