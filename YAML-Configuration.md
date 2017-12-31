@@ -38,7 +38,7 @@ tables:
 - {name: sys_user_group} 
 </pre>
 
-* [[Action]](Global Settings#action)
+* [[Global Settings#Action]]
 * [[Created](Global Settings#created)
 * [[Filter]](Global Settings#filter)
 * [[Name]](Global Settings#name)
