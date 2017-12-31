@@ -3,7 +3,8 @@
 * [Verify](#verify)
 
 ### Metrics
-Allows specification of an alternate metrics file. By default, the name of the metrics file is the same as the name of the configuration file with the extension replaced by ".metrics".
+Specification of a metrics file.
+
 #### Example
     metrics: user.metrics
 
