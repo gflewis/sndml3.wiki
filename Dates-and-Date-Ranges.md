@@ -74,7 +74,6 @@ Load all incidents updated since 1:00 AM EST (6:00 AM UTC)
 
 Load all incidents created or updated in the last 36 hours
 
-    metrics: incident.metrics
     tables:
     - {name: incident, since: -36h}
 
