@@ -54,6 +54,17 @@ tables:
 - {name: sys_user}
 - {name: sys_user_group} 
 </pre>
+
+* [Action](#action)
+* [Created](#created)
+* [Filter](#filter)
+* [Name](#name)
+* [Since](#since)
+* [Target](#target)
+* [Truncate](#truncate)
+
+### Action
+
 ### Created
 This is either a single date or a list of two dates as described in [[Dates and Date Ranges]]. It causes a `sys_created_on` filter to be appended to the [Filter](#Filter). All values are GMT. The ending value is exclusive; so, for example, the following example will load all incident records created 2016-01-01 00:00:00 GMT through 2016-12-31 23:59:59 GMT.
 
@@ -71,6 +82,8 @@ This is an encoded query which will be used to restrict what is loaded. Please r
 
 ### Name
 Specify the name of the source table. This field is required. 
+
+### Since
 
 ### Target
 Specify an alternate name for the SQL table to be loaded.
