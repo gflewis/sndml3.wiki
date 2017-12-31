@@ -4,7 +4,7 @@ The YAML configuration file name is specified with a `-y` option on the command 
 java -jar <i>jarfile</i> -p dev.profile -y users.yaml
 </pre>
 
-The file contains some (optional) global settings, followed by a list of tables to be loaded. For example
+The file contains some (optional) [global settings], followed by a list of tables to be loaded. For example
 
     metrics: user.metrics
     tables:
