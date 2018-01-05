@@ -1,4 +1,5 @@
 * [Metrics](#metrics)
+* [Templates](#templates)
 * [Threads](#threads)
 * [Verify](#verify)
 
@@ -7,6 +8,8 @@ Specification of a metrics file.
 
 #### Example
     metrics: user.metrics
+
+### Templates
 
 ### Threads
 Causes tables to be loaded in parallel (in separate threads). This parameter has no effect unless it is greater than 1.
