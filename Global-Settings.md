@@ -10,6 +10,7 @@ Specification of a metrics file.
     metrics: user.metrics
 
 ### Templates
+Specification of an alternate templates file to be substituted for the built-in file `templates.xml`.
 
 ### Threads
 Causes tables to be loaded in parallel (in separate threads). This parameter has no effect unless it is greater than 1.
