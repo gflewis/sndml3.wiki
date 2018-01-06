@@ -44,4 +44,12 @@ tables:
 - {name: sys_user_grmember, target: group_member, truncate: true}
 </pre>
 
+Or vertically,
+<pre>
+tables:
+- name: sys_user_grmember
+  target: group_member
+  truncate: true
+</pre>
+
 Refer to [[Table Settings]] for additional details.
