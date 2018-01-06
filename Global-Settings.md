@@ -1,6 +1,6 @@
 There are three ways to specify global settings.
 
-1. YAML Configuration File
+1. [[YAML Configuration]]
 2. [[Connection Profile]]
 3. Java System Property
 
