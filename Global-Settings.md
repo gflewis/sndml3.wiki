@@ -15,6 +15,7 @@ A Connection Profile setting will override the YAML Configuration File and a Jav
 | [Verify](#verify)   | loader.verify  | loader.verify  | true/false |
 
 ### Dialect
+Specifies a section in the file `sqltemplates.xml`. If not specified, the application will establish a match based on the `<drivers>` element of the template and the JDBC prefix of the datamart URL.
 
 ### Metrics
 Specification of a metrics file.
