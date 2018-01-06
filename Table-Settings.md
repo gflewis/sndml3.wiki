@@ -27,6 +27,7 @@ This is an encoded query which will be used to restrict what is loaded. Please r
 Specify the name of the source table. This field is required. 
 
 ### Since
+Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#Filter).
 
 ### Target
 Specify an alternate name for the SQL table to be loaded.
