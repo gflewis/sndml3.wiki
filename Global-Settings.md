@@ -24,7 +24,7 @@ Specifies a section in the file `sqltemplates.xml`. If not specified, the applic
 Specification of a metrics file. For additional information refer to [[Metrics]].
 
 #### Example
-    metrics: profile/user.metrics
+    metrics: /sndml/profile/user.metrics
 
 ## Templates
 Specification of an alternate templates file to be substituted for the built-in file `templates.xml`. For additional information refer to [[Templates]].
