@@ -21,7 +21,7 @@ The following pre-defined variables which can be used instead of a hard-coded da
 
 ## Relative Dates (Date Expressions) 
 
-You can construct a date expression by appending a relative interval to a date variable. The interval must be preceded by `-` or `+` with no spaces. Units are expressed using one of the following:
+You can construct a date expression by appending a relative interval to a date variable (except `void`). The interval must be preceded by `-` or `+` with no spaces. Units are expressed using one of the following:
 * `m` - Minutes
 * `h` - Hours
 * `d` - Days
