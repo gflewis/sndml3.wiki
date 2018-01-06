@@ -35,7 +35,7 @@ Specify the name of the source table. This field is required.
 ### Since
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#Filter).
 
-For examples refer to [[Dates-and-Date-Ranges#Examples]].
+For examples refer to [[Dates and Date Ranges]].
 
 ### Target
 Specify an alternate name for the SQL table to be loaded.
