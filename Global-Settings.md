@@ -4,6 +4,14 @@
 * [Threads](#threads)
 * [Verify](#verify)
 
+| YAML Setting | Profile property | System property | Type |
+|--------------|------------------|-----------------|------|
+| [Dialect](#dialect) | datamart.dialect | datamart.dialect | String |
+| [Metrics](#metrics) | loader.metrics | loader.metrics | File path |
+| [Templates](#templates) | datamart.templates | datamert.templates | File path |
+| [Threads](#threads) | loader.threads | loader.threads | Integer |
+| [Verify](#verify)   | loader.verify  | loader.verify  | true/false |
+
 ### Dialect
 
 ### Metrics
