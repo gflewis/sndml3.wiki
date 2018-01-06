@@ -54,7 +54,7 @@ Specify an SQL statement to be executed before the table is loaded.
       sqlbefore: >
         delete from incident 
         where sys_created_on >= '2017-08-01
-        and sys_created_on < '2017-09-01'"
+        and sys_created_on < '2017-09-01'
 
 ### Target
 Specify an alternate name for the SQL table to be loaded.
