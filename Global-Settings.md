@@ -1,7 +1,10 @@
+* [Dialect](#dialect)
 * [Metrics](#metrics)
 * [Templates](#templates)
 * [Threads](#threads)
 * [Verify](#verify)
+
+### Dialect
 
 ### Metrics
 Specification of a metrics file.
