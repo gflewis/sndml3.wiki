@@ -21,13 +21,13 @@ The following global settings are available.
 Specifies a section in the file `sqltemplates.xml`. If not specified, the application will establish a match based on the `<drivers>` element of the template and the JDBC prefix of the datamart URL.
 
 ## Metrics
-Specification of a metrics file.
+Specification of a metrics file. For additional information refer to [[Metrics]].
 
 #### Example
     metrics: user.metrics
 
 ## Templates
-Specification of an alternate templates file to be substituted for the built-in file `templates.xml`.
+Specification of an alternate templates file to be substituted for the built-in file `templates.xml`. For additional information refer to [[Templates]].
 
 ## Threads
 Causes tables to be loaded in parallel (in separate threads). This parameter has no effect unless it is greater than 1.
