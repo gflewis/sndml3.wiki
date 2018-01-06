@@ -25,7 +25,7 @@ Consider the following two configuration files. `incident_load.yaml` reads and l
 
 ### change_update.yaml
     
-    metrics: change.metrics
+    metrics: change_request.metrics
     tables:
     - {name: change_request, action: prune, since: last}
     - {name: change_task,    action: prune, since: last}
