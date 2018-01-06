@@ -1,8 +1,10 @@
-* [Dialect](#dialect)
-* [Metrics](#metrics)
-* [Templates](#templates)
-* [Threads](#threads)
-* [Verify](#verify)
+There are three ways to specify global settings.
+
+1. YAML Configuration File
+2. Connection Profile
+3. Java System Property
+
+A Connection Profile setting will override the YAML Configuration File and a Java System Property will override a Connection Profile property.
 
 | YAML Setting | Profile property | System property | Type |
 |--------------|------------------|-----------------|------|
