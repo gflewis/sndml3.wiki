@@ -6,7 +6,7 @@ There are three ways to specify global settings.
 
 A Connection Profile setting will override the YAML Configuration File and a Java System Property will override a Connection Profile property.
 
-| YAML Setting | Connection Profile | System property | Type |
+| YAML Setting | Connection Profile | System Property | Type |
 |--------------|------------------|-----------------|------|
 | [Dialect](#dialect) | datamart.dialect | datamart.dialect | String |
 | [Metrics](#metrics) | loader.metrics | loader.metrics | File path |
