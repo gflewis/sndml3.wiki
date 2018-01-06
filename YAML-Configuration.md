@@ -38,4 +38,10 @@ tables:
 - {name: sys_user_group}
 </pre>
 
+Use the second format to specify additional options. For example,
+<pre>
+tables:
+- {name: sys_user_grmember, target: group_member, truncate: true}
+</pre>
+
 Refer to [[Table Settings]] for additional details.
