@@ -14,10 +14,10 @@ The following pre-defined variables which can be used instead of a hard-coded da
 
 | Variable | Description |
 |----------|-------------|
-| `start`  | The start time of this load |
-| `today`  | The start time of this load truncated to midnight UTC |
-| `last`   | This start time of the last load (requires a metrics file) |
-| `void`   | No date.  (See note under [Date Range](#date-range) ) |
+| `start`  | The start time of this load. |
+| `today`  | The start time of this load truncated to midnight UTC. |
+| `last`   | This start time of the last load (requires a metrics file). |
+| `void`   | No date. (See note under [Date Range](#date-range)) |
 
 ## Relative Dates (Date Expressions) 
 
