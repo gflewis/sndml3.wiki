@@ -1,10 +1,13 @@
-There are three ways to specify global settings.
+## Introduction
+Global settings may be specified in one of three ways:
 
 1. [[YAML Configuration]]
 2. [[Connection Profile]]
 3. Java System Property
 
 A Connection Profile setting will override the YAML Configuration File and a Java System Property will override a Connection Profile property.
+
+The following global settings are available.
 
 | YAML Setting | Connection Profile | System Property | Type |
 |--------------|------------------|-----------------|------|
@@ -14,19 +17,19 @@ A Connection Profile setting will override the YAML Configuration File and a Jav
 | [Threads](#threads) | loader.threads | loader.threads | Integer |
 | [Verify](#verify)   | loader.verify  | loader.verify  | true/false |
 
-### Dialect
+## Dialect
 Specifies a section in the file `sqltemplates.xml`. If not specified, the application will establish a match based on the `<drivers>` element of the template and the JDBC prefix of the datamart URL.
 
-### Metrics
+## Metrics
 Specification of a metrics file.
 
 #### Example
     metrics: user.metrics
 
-### Templates
+## Templates
 Specification of an alternate templates file to be substituted for the built-in file `templates.xml`.
 
-### Threads
+## Threads
 Causes tables to be loaded in parallel (in separate threads). This parameter has no effect unless it is greater than 1.
 
 #### Example
@@ -35,5 +38,5 @@ Causes tables to be loaded in parallel (in separate threads). This parameter has
     threads: 3
     tables: [problem, incident, change_request] 
 
-### Verify
+## Verify
 If `true` then the application will attempt to verify access to requisite meta-data tables in the ServiceNow instance. This verification will occur at startup, prior to the load process.
