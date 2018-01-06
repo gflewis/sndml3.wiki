@@ -3,6 +3,8 @@
 * [Filter](#filter)
 * [Name](#name)
 * [Since](#since)
+* [SQLAfter](#sqlafter)
+* [SQLBefore](#sqlbefore)
 * [Target](#target)
 * [Truncate](#truncate)
 
@@ -49,7 +51,10 @@ Specify an SQL statement to be executed before the table is loaded.
     tables: 
     - name: incident
       created: [2017-08-01, 2017-09-01]
-      sqlbefore: "delete from incident where sys_created_on >= '2017-08-01 and sys_created_on < '2017-09-01'"
+      sqlbefore: >
+        delete from incident 
+        where sys_created_on >= '2017-08-01
+        and sys_created_on < '2017-09-01'"
 
 ### Target
 Specify an alternate name for the SQL table to be loaded.
