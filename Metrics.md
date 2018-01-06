@@ -1,3 +1,4 @@
+# Under Construction
 ## Introduction
 A metrics file is a Java properties file which contains metrics from the loader, including the the start time, the finish time, and the number of records processed.
 
@@ -22,3 +23,11 @@ Consider the following two configuration files. `incident_load.yaml` reads and l
     tables:
     - {name: incident, since: last}
 
+### change_update.yaml
+    
+    metrics: change.metrics
+    tables:
+    - {name: change_request, action: prune, since: last}
+    - {name: change_task,    action: prune, since: last}
+    - {name: change_request, action: update, since: last}
+    - {name: change_task,    action: update, since: last}
