@@ -47,7 +47,7 @@ tables:
 Or vertically,
 <pre>
 tables:
-- name: sys_user_grmember
+- source: sys_user_grmember
   target: group_member
   truncate: true
 </pre>
