@@ -34,7 +34,7 @@ Causes tables to be loaded in parallel (in separate threads). This parameter has
 
 #### Example
 
-    # Load three tables in parallel
+    # Load three tables at the same time
     threads: 3
     tables: [problem, incident, change_request] 
 
