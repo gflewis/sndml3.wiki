@@ -3,6 +3,7 @@
 * [Filter](#filter)
 * [Name](#name)
 * [Since](#since)
+* [Source](#source)
 * [SQLAfter](#sqlafter)
 * [SQLBefore](#sqlbefore)
 * [Target](#target)
@@ -38,6 +39,8 @@ Specify the name of the source table. This field is required.
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#Filter).
 
 For examples refer to [[Dates and Date Ranges]].
+
+### Source
 
 ### SQLAfter
 Specify an SQL statement to be executed after the table is loaded.
