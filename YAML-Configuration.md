@@ -24,7 +24,7 @@ This will **not** work:
 
 ## List of Tables
 
-Each entry in the list of tables can either be a scalar, or a field map. The following two examples are equivalent.
+Each entry in the list of tables can either be a scalar or a field map. The following two examples are equivalent.
 
 <pre>
 tables:
