@@ -2,6 +2,7 @@
 * [Created](#created)
 * [Filter](#filter)
 * [Name](#name)
+* [PageSize](#pagesize)
 * [Since](#since)
 * [Source](#source)
 * [SQLAfter](#sqlafter)
@@ -34,6 +35,8 @@ This is an encoded query which will be used to restrict what is loaded. Please r
 
 ### Name
 Specify the name of the source table. This field is required. 
+
+### PageSize
 
 ### Since
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#Filter).
