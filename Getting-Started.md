@@ -1,5 +1,3 @@
-## This page is under construction
-
 This Quick Start Guide assumes that you are using a personal Developer instance of ServiceNow with admin role, and a MySQL 
 database named "sndm". You will need a copy of the JAR file <code>sndml-3.<var>n.n</var>-mysql.jar</code>. For other databases you will need to use a different JAR file and make adjustments to the connection profile.
 
