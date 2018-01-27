@@ -46,7 +46,7 @@ Specify the name of the source table.
 ### PageSize
 
 ### Since
-Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#Filter).
+Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#filter).
 
 For examples refer to [[Dates and Date Ranges]].
 
