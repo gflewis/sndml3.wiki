@@ -29,7 +29,7 @@ This is either a single date or a list of two dates as described in [[Dates and 
     - {name: incident, created: [2016-01-01, 2017-01-01]} 
 
 ### Filter
-This is an encoded query which will be used to restrict what is loaded. Please refer to the ServiceNow documentation on "Encoded Query Strings".
+This is an encoded query which will be used to restrict what is loaded. Please refer to https://docs.servicenow.com/search?q=encoded+query+strings.
 
 #### Example
     tables:
