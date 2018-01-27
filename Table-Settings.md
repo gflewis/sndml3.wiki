@@ -70,7 +70,7 @@ Specify the name of the SQL table to be loaded. If not specified, this will defa
 #### Example
     # Load 2016 records into incident_2016
     tables:
-    - name: incident
+    - source: incident
       target: incident_2016
       created: [2016-01-01, 2017-01-01]
 
