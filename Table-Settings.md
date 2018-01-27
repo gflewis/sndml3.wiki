@@ -66,7 +66,7 @@ Specify an SQL statement to be executed before the table is loaded.
         and sys_created_on < '2017-09-01'
 
 ### Target
-Specify an alternate name for the SQL table to be loaded.
+Specify the name of the SQL table to be loaded. If not specified, this will default to [Name](#name) or [Source](#source).
 #### Example
     # Load 2016 records into incident_2016
     tables:
