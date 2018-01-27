@@ -39,4 +39,6 @@ Causes tables to be loaded in parallel (in separate threads). This parameter has
     tables: [problem, incident, change_request] 
 
 ## Verify
-If `true` then the application will attempt to verify access to requisite meta-data tables in the ServiceNow instance. This verification will occur at startup, prior to the load process.
+If `true` then the application will attempt to verify access to requisite meta-data tables in the ServiceNow instance. This verification will occur at startup, prior to the load process. :anguished:
+
+:anguished: - Not yet implemented
