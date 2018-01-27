@@ -41,6 +41,8 @@ Specify the name of the source table.
 
 ### Partition
 
+[[Historical loads using partitions]]
+
 ### PageSize
 
 ### Since
