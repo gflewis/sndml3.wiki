@@ -36,7 +36,7 @@ This is an encoded query which will be used to restrict what is loaded. Please r
       filter: "category=network"
 
 ### Name
-Specify the name of the source table. This field is required. 
+Specify the name of the source table.
 
 ### PageSize
 
@@ -46,6 +46,7 @@ Process all records created or updated since the specified date. The value is a 
 For examples refer to [[Dates and Date Ranges]].
 
 ### Source
+Specify the name of the source table.
 
 ### SQLAfter
 Specify an SQL statement to be executed after the table is loaded.
