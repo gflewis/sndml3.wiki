@@ -19,4 +19,5 @@ If you are using a database that supports schemas (<i>e.g.</i> Oracle or Postgre
 
 If the value of a property is enclosed in backticks, then it will be passed to `Runtime.exec()` for evaluation. For example, if you have the LastPass CLI installed in `/usr/local/bin`, then you may be able to do something like this:
 
+    servicenow.password=`/usr/local/bin/lpass show --password my.servicenow.password`
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
