@@ -16,3 +16,7 @@ You can specify the ServiceNow instance using an instance name, or a full URL.
 If you are using a database that supports schemas (<i>e.g.</i> Oracle or PostgreSQL) then you can also specify a schema.
 
     datamart.schema=sndm
+
+If the value of a property is enclosed in backticks, then it will be passed to `Runtime.exec()` for evaluation. For example, if you have the LastPass CLI installed in `/usr/local/bin`, then you may be able to do something like this:
+
+    datamart.password=`/usr/local/bin/lpass show --password my.sndml.password`
