@@ -2,6 +2,7 @@
 * [Created](#created)
 * [Filter](#filter)
 * [Name](#name)
+* [Partition](#partition)
 * [PageSize](#pagesize)
 * [Since](#since)
 * [Source](#source)
@@ -37,6 +38,8 @@ This is an encoded query which will be used to restrict what is loaded. Please r
 
 ### Name
 Specify the name of the source table.
+
+### Partition
 
 ### PageSize
 
