@@ -37,7 +37,7 @@ This is an encoded query which will be used to restrict what is loaded. Please r
       filter: "category=network"
 
 ### Name
-Specify the name for this load. This value will also be used as the default value for [Source](#source) and [Target](#target).
+Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target).
 
 ### Partition
 
