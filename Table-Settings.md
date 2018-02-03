@@ -51,7 +51,7 @@ Process all records created or updated since the specified date. The value is a 
 For examples refer to [[Dates and Date Ranges]].
 
 ### Source
-Specify the name of the source table.
+Specify the name of the source table in ServiceNow. If not specified this will default to [Name](#name).
 
 ### SQLAfter
 Specify an SQL statement to be executed after the table is loaded.
@@ -72,6 +72,7 @@ Specify an SQL statement to be executed before the table is loaded.
 
 ### Target
 Specify the name of the SQL table to be loaded. If not specified, this will default to [Name](#name) or [Source](#source).
+
 #### Example
     # Load 2016 records into incident_2016
     tables:
@@ -81,6 +82,7 @@ Specify the name of the SQL table to be loaded. If not specified, this will defa
 
 ### Truncate
 If "true", causes the target table to be truncated prior to loading. The default value is "false".
+
 #### Example
     tables:
     - {name: sys_user_group, truncate: true} 
