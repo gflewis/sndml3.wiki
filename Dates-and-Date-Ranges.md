@@ -84,6 +84,12 @@ Load all incidents created or updated since the last incident load
     tables:
     - {name: incident, since: last}
 
+Load all sys_email and sys_email_log records created since the last load
+
+    metrics: email_update.metrics
+    - {name: sys_email, created: last}
+    - {name: sys_email_log, created:last}
+
 Load all incidents created in January or February 2017
 
     tables:
