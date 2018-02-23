@@ -6,6 +6,8 @@ You can create a Log4j configuration file by extracting and modifying **/src/mai
 
 If you are using a Log4j Pattern Layout, then the following MDC variables are available:
 
+| Name | Description |
+|------|-------------|
 | %X{table} | Name of the ServiceNow table being accessed |
 | %X{context} | Name of the table loader or the target table |
 | %X{uri} | URI of of the REST, SOAP or JSONv2 API |
