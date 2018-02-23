@@ -8,6 +8,15 @@ If you are using a Log4j Pattern Layout, then the following MDC variables are av
 
 | Name | Description |
 |------|-------------|
-| %X{table} | Name of the ServiceNow table being accessed |
-| %X{context} | Name of the table loader or the target table |
-| %X{uri} | URI of of the REST, SOAP or JSONv2 API |
+| `%X{table}` | Name of the ServiceNow table being accessed (`source`) |
+| `%X{context}` | Name of the table loader (`name`) or the target table (`target`) |
+| `%X{uri}` | URI of of the REST, SOAP or JSONv2 API |
+
+`%marker` will be set to one of the following values
+* INIT
+* REQUEST
+* RESPONSE
+* PROCESS
+* TERM
+* TEST
+
