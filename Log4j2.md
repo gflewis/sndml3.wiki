@@ -14,9 +14,10 @@ If you are using a Log4j Pattern Layout, then the following MDC variables are av
 
 `%marker` will be set to one of the following values
 * INIT
+* FINISH
+* SCHEMA
 * REQUEST
 * RESPONSE
 * PROCESS
-* TERM
 * TEST
 
