@@ -54,10 +54,12 @@ For examples refer to [[Dates and Date Ranges]].
 Specify the name of the source table in ServiceNow. If not specified this will default to [Name](#name).
 
 ### SQLAfter
-Specify an SQL statement to be executed after the table is loaded.
+Specify an SQL statement to be executed after the table is loaded. :anguished:
+
+:anguished: Not yet implemented
 
 ### SQLBefore
-Specify an SQL statement to be executed before the table is loaded.
+Specify an SQL statement to be executed before the table is loaded. :anguished:
 
 #### Example
 
