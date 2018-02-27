@@ -1,8 +1,10 @@
-SNDML3 uses [Apache Log4j2](https://logging.apache.org/log4j/2.x/) for logging. To specify an alternate configuration file use the `-D` Java command line option to set the value of the `log4j.configurationFile` property. For example:
+SNDML3 uses [Apache Log4j2](https://logging.apache.org/log4j/2.x/) for logging. Sample Log4J2 configuration files can be found in the directory **/src/test/resources**.
 
-    java -ea -Dlog4j.configurationFile=log4j-debug.xml -jar ...
+For debugging, use the file `log4j2-debug.xml`. This file writes detailed diagnostic information to an external log file, the name of which is passed in via the system property `logFileName`. For example,
 
-You can create a Log4j configuration file by extracting and modifying **/src/main/resources/log4j2.xml** or **/src/test/resources/log4j2-test.xml**.
+    logfile=/tmp/sndml3.log
+    log4jconfig=src/test/resources/log4j-debug.xml
+    java -ea -Dlog4j.configurationFile=$log4jconfig -DlogFileName=$logfile -jar ...
 
 If you are using a Log4j Pattern Layout, then the following MDC variables are available:
 
@@ -10,7 +12,8 @@ If you are using a Log4j Pattern Layout, then the following MDC variables are av
 |------|-------------|
 | `%X{table}` | Name of the ServiceNow table being accessed (`source`) |
 | `%X{context}` | Name of the table loader (`name`) or the target table (`target`) |
-| `%X{uri}` | URI of of the REST, SOAP or JSONv2 API |
+| `%X{uri}` | URI of the REST, SOAP or JSONv2 API |
+| `%X{method}` | Name of the HTTP method (_e.g._ GET, PUT, POST) or the SOAP method (_e.g._ getKeys, getRecords, update) |
 
 `%marker` will be set to one of the following values
 * INIT
@@ -18,6 +21,7 @@ If you are using a Log4j Pattern Layout, then the following MDC variables are av
 * SCHEMA
 * REQUEST
 * RESPONSE
+* BIND
 * PROCESS
 * TEST
 
