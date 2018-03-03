@@ -19,8 +19,6 @@ Action is set to one of the following values:
 
 The default action is `update` unless `truncate` is true, in which case the default action is `insert`.
 
-:anguished: Not yet implemented
-
 ### Created
 This is either a single date or a list of two dates as described in [[Dates and Date Ranges]]. It causes a `sys_created_on` filter to be appended to the [Filter](#Filter). All values are GMT. The ending value is exclusive; so, for example, the following example will load all incident records created 2016-01-01 00:00:00 GMT through 2016-12-31 23:59:59 GMT.
 
@@ -39,11 +37,17 @@ This is an encoded query which will be used to restrict what is loaded. Please r
 ### Name
 Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target).
 
+### MaxRows
+
+### MinRows
+
 ### Partition
 
 [[Historical loads using partitions]]
 
 ### PageSize
+
+### OrderBy
 
 ### Since
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#filter).
