@@ -30,7 +30,8 @@ At this point you should see the loader issue a `CREATE TABLE` statement for `cm
 
 We chose `cmn_location` because it is typically a small. However, the command should work with any ServiceNow table.
 
-The `-t` command line option is fine for testing connectivity or loading small tables. But in most cases you will want to create a YAML configuration file which is specified with the `-y` command line option. You can read more YAML configuration files in the [[Configuration]] section.
+The `-t` command line option is fine for testing connectivity or loading small tables. But in most cases you will want to create a [[YAML Configuration]] file which is specified with the `-y` command line option.
+
 
 | Option | Argument type | Description |
 | ------ | ------------- | ----------- |
