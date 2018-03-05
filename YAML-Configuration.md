@@ -34,8 +34,8 @@ tables:
 
 <pre>
 tables:
-- {source: sys_user}
-- {source: sys_user_group}
+- {name: sys_user}
+- {name: sys_user_group}
 </pre>
 
 Use the second format to specify additional options. For example,
@@ -52,4 +52,4 @@ tables:
   truncate: true
 </pre>
 
-Refer to [[Table Settings]] for additional details.
+Refer to [[Table Settings]] for a list of available options.
