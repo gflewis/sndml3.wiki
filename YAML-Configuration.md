@@ -12,7 +12,7 @@ The file contains [[Global Settings]], followed by a list of tables to be loaded
     - sys_user_group
     - sys_user_grmember
 
-The names of keys are case insensitive. Values are not. This is okay:
+Keys and values are mostly case insensitive, except for table names which are case sensitive. This is okay:
 
     Tables:
     - {Source: incident}
