@@ -23,6 +23,8 @@ Action is set to one of the following values:
 
 The default action is `update` unless `truncate` is true, in which case the default action is `insert`.
 
+Refer to [[Action]] for additional information.
+
 ### Created
 This is either a single date or a list of two dates as described in [[Dates and Date Ranges]]. It causes a `sys_created_on` filter to be appended to the [Filter](#Filter). All values are GMT. The ending value is exclusive; so, for example, the following example will load all incident records created 2016-01-01 00:00:00 GMT through 2016-12-31 23:59:59 GMT.
 
