@@ -1,0 +1,28 @@
+## Action: Update
+
+This is the default action (unless `truncate: true` is specified). It is effectively an Update/Insert. The loader will first try to update the target table based on the primary key (`sys_id`). If the update is unsuccessful because the target record is missing then an insert will be performed.
+
+This action may be combined with `created`, `since` or `filter`. For large tables the use of `partition` is recommended.
+
+## Action: Insert
+
+This is the default action if `truncate: true` is specified. The loader will insert the record into the target table. If a primary key violation occurs then the record will be skipped.
+
+This action may be combined with `created`, `since` or `filter`. For large tables the use of `partition` is recommended.
+
+## Action: Prune
+
+This action deletes records in the target table if those records have been deleted in the source table. The list of deleted records is determined by reading `sys_audit_delete`.
+
+This action is typically combined with the `since` parameter, in which case the query will filter on `sys_audit_delete.sys_created_on`.
+
+    tables
+    - {name: change_task, action: delete, since: last}
+
+## Action: Sync
+
+This action compares the timestamps (`sys_updated_on`) in the source and target tables and based on this comparison it will insert, update, delete the target record. The target record will be skipped if `sys_updated_on` matches.
+
+This action may be combined with a `created` parameter. Use of `since` and `filter` is **not** permitted.
+
+For large tables the use of `partition` is recommended.
