@@ -7,7 +7,13 @@ The Connection Profile is a properties file that looks like this:
     datamart.username=admin
     datamart.password=secret
 
-At a minimum, the connection profile must contain these six values, but it may also contain other [[Global settings]].
+The connection profile is specified with the `-p` command line option.
+
+<pre>
+java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
+</pre>
+
+At a minimum, the connection profile must contain the six values shown above, but it may also contain other [[Global settings]].
 
 You can specify the ServiceNow instance using an instance name, or a full URL.
 
