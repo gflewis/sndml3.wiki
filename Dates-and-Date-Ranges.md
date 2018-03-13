@@ -37,7 +37,7 @@ If the variable is `start`, then it can be omitted:
 | `-2h` | 2 hours ago |
 
 ## Date Range
-A date range is an array with an array with two dates: a starting date and an ending date. The starting date is inclusive. The ending date is exclusive. The following two examples (which are equivalent) represent all records created during the month of January 2017 (UTC).
+A date range is an array containing two dates: a starting date and an ending date. The starting date is inclusive. The ending date is exclusive. The following two examples (which are equivalent) represent all records created during the month of January 2017 (UTC).
 
     created: [2017-01-01, 2017-02-01]
 
@@ -55,7 +55,7 @@ The reserved variable `void` is used to represent no date. The following example
 
     created: [void, 2017-01-01]
 
-The following example represents all records created after December 2016, potentially including records created after the start of the load.
+The following example represents all records created after December 2016, potentially including records created after the current load starts executing, but before it finishes.
 
     created: [2016-12-31, void]
 
@@ -63,7 +63,7 @@ The following example represents all records created after December 2016, potent
 
 The default Created Range is `[void, start]`. In other words, by default the application will not load records created after it starts running. This is done in order to reduce the risk of a paging error which can occur if the source table is being modified while the application is trying to read it.
 
-A side effect of the default created range is that any record will **not** (by default) be loaded if `sys_created_on` is empty. If you have records where `sys_created_on` is empty, is it recommended that you load them separately by using the following parameters.
+A side effect of the default created range is that any record will **not** (by default) be loaded if `sys_created_on` is empty. This is an abnormal condition, but if you have records where `sys_created_on` is empty, is it recommended that you load them separately by using the following parameters. The first part of this directive effectively cancels the default created range. The second part restricts the load to records where `sys_created_on` is empty.
 
     created: [void, void], filter: "sys_created_onISEMPTY"
 
@@ -90,7 +90,7 @@ Load all sys_email and sys_email_log records created since the last load
 
     metrics: email_update.metrics
     - {name: sys_email, created: last}
-    - {name: sys_email_log, created:last}
+    - {name: sys_email_log, created: last}
 
 Load all incidents created in January or February 2017
 
