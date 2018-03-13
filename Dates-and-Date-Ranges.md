@@ -1,12 +1,6 @@
-## Time Zone
-
-All date and timestamp processing is done in UTC. Dates and timestamps are stored in UTC in the SQL database. If you need to display dates and/or times using other time zones, you should set a database variable and allow the database to do the translation. For MySQL, use the following to convert to US/Eastern
-
-    set time_zone = 'US/Eastern';
-
 ## Date Format
 
-Dates and timestamps must be in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS" format. Dates and timestamps are assumed to be UTC.
+Dates and timestamps must be in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS" format. Dates and timestamps are assumed to be UTC. For additional details refer to [[Time Zone]]
 
 ## Variables
 
@@ -64,6 +58,14 @@ The reserved variable `void` is used to represent no date. The following example
 The following example represents all records created after December 2016, potentially including records created after the start of the load.
 
     created: [2016-12-31, void]
+
+## Default Created Range
+
+The default Created Range is `[void, start]`. In other words, by default the application will not load records created after it starts running. This is done in order to reduce the risk of a paging error which can occur if the source table is being modified while the application is trying to read it.
+
+A side effect of the default created range is that any record will **not** (by default) be loaded if `sys_created_on` is empty. If you have records where `sys_created_on` is empty, is it recommended that you load them separately by using the following parameters.
+
+    created: [void, void], filter: "sys_created_onISEMPTY"
 
 ## Examples
 Here are some examples of using relative dates and date ranges.
