@@ -4,7 +4,7 @@ Dates and timestamps must be in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS" format. Da
 
 ## Variables
 
-The following are pre-defined variables which can be used instead of a hard-coded date.
+The following pre-defined variables can be used instead of a hard-coded date.
 
 | Variable | Description |
 |----------|-------------|
