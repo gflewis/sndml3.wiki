@@ -96,4 +96,4 @@ If "true", causes the target table to be truncated prior to loading. The default
 
 #### Example
     tables:
-    - {name: sys_user_group, truncate: true} 
+    - {name: sys_user_grmember, truncate: true} 
