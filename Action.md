@@ -19,6 +19,8 @@ This action is typically combined with the `since` parameter, in which case the 
     tables
     - {name: change_task, action: delete, since: last}
 
+Note that the Prune action is dependent on the audit records, so Prune cannot be used for a table which is not audited. In addition, Prune cannot be used for a table such as `task` which has been subclassed, because the table name in the audit record will be the subclass name (_e.g._ `change_task`).
+
 ## Action: Sync
 
 This action compares the timestamps (`sys_updated_on`) in the source and target tables and based on this comparison it will insert, update, delete the target record. The target record will be skipped if `sys_updated_on` matches.
