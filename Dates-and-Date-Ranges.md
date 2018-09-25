@@ -55,7 +55,7 @@ The reserved variable `void` is used to represent no date. The following example
 
     created: [void, 2017-01-01]
 
-The following example represents all records created after December 2016, potentially including records created after the current load starts executing, but before it finishes.
+The following example represents all records created after December 2016, potentially including records created after the current load starts executing.
 
     created: [2016-12-31, void]
 
