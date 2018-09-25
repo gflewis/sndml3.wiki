@@ -2,7 +2,7 @@ The ServiceNow Data Mart Loader is a Java command-line application which uses th
 
 Version 3 is essentially a complete rebuild of the application. The following are significant changes since version 2.
 * The SOAP API has been replaced with the REST API and the JSONv2 API for improved performance.
-* The version 2 "script" syntax has been abandoned replaced with a simpler YAML syntax.
+* The version 2 "script" syntax has been abandoned and replaced with a simpler YAML syntax.
 * Version 3 includes a `partition` option for improved reliability when backloading large task based tables.
   (See [[Historical loads using partitions]]).
 * Version 3 includes a `metrics` file option to enable incremental loads since the last run. (See [[Incremental loads using a metrics file]]).
