@@ -59,7 +59,12 @@ This is a the name of a field, or a comma-separated list of fields names. Any fi
 ### Since
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#filter).
 
-For examples refer to [[Dates and Date Ranges]]. For information about incremental loads see [[Metrics]].
+#### Example
+    # Load all records updated in the last 24 hours
+    tables: 
+    - {name: incident, since: start-24h} 
+
+For additional examples refer to [[Dates and Date Ranges]]. For information about incremental loads see [[Metrics]].
 
 ### Source
 Specify the name of the source table in ServiceNow. If not specified this will default to [Name](#name).
