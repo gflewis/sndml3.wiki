@@ -56,4 +56,5 @@ JSON can also be used since YAML is a superset of JSON.
 
     {"tables":[{"source":"sys_user_grmember","target":"group_member","truncate":"true"}]}
 
-Refer to [[Table Settings]] for a list of available options.
+## Next
+[[Table Settings]]
