@@ -10,7 +10,7 @@ The following pre-defined variables can be used instead of a hard-coded date.
 |----------|-------------|
 | `start`  | The start time of this load. |
 | `today`  | The start time of this load truncated to midnight UTC. |
-| `last`   | This start time of the last load (requires a metrics file). |
+| `last`   | This start time of the last load (requires a metrics file). See [[Metrics]] for more information. |
 | `void`   | No date. (See note under [Date Range](#date-range)) |
 
 ## Relative Dates (Date Expressions) 
