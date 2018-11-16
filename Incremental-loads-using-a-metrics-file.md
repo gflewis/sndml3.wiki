@@ -1,4 +1,4 @@
-A metrics file is a Java properties file which contains metrics from the loader, including the the start time, the finish time, and the number of records processed.
+A metrics file is a Java properties file which contains metrics from the loader, including the start time, the finish time, and the number of records processed.
 
 The metrics file is written when the loader completes. However, it is also read (if it exists) at startup. The metrics file can thus be used to determine the start time of the last load.
 
