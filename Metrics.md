@@ -22,6 +22,11 @@ Consider the following two configuration files. `incident_load.yaml` reads and l
     tables:
     - {name: incident, since: last}
 
+## Incremental Deletes
+The `since: last` option can also be used with the `prune` action. The `prune` action reads `sys_audit_delete` to determine which records have been deleted.
+
+The following example will delete, insert or update any records in `change_request` or `change_task` which have been deleted, inserted or updated since the last run.
+
 ### change_update.yaml
     
     metrics: change_request.metrics
