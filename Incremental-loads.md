@@ -1,1 +1,1 @@
-Please see [[Metrics]].
+See [[Metrics]].
