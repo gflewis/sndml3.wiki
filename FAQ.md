@@ -1,8 +1,6 @@
-## This page is under construction
-
-###  ServiceNow table name too long
-
 ### ServiceNow field name too long
+
+You can rename a field by editing the `fieldmaps` section of `sqltemplates.xml` as describe in [[Templates]].
 
 ### Records with empty `sys_created_on` not loaded
 
