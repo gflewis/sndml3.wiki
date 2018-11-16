@@ -3,8 +3,9 @@ A metrics file is a Java properties file which contains metrics from the loader,
 
 The name of the metrics file is specified in the [[YAML configuration]].
 
-## Incremental Updates
 The metrics file is written when the loader completes. However, it is also read (if it exists) at startup. The metrics file can thus be used to determine the start time of the last load.
+
+## Incremental Updates
 
 Consider the following two configuration files. `incident_load.yaml` reads and loads all records from the incident table. When it completes, metrics will be written to the file `incident.metrics`.
 
