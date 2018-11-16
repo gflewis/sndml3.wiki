@@ -43,4 +43,5 @@ The `-t` command line option is fine for testing connectivity or loading small t
 | &#8209;p <i>or</i> &#8209;&#8209;profile | Java Properties file  | Connection parameters for database and ServiceNow instance |
 | &#8209;y <i>or</i> &#8209;&#8209;config  | YAML configuration file | List of tables to be synchronized and other configuration instructions |
 
-
+## Next
+[[YAML Configuration]]
