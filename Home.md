@@ -5,7 +5,7 @@ Version 3 is essentially a complete rebuild of the application. The following ar
 * The version 2 "script" syntax has been abandoned and replaced with a simpler YAML syntax.
 * Version 3 includes a `partition` option for improved reliability when backloading large task based tables.
   (See [[Historical loads using partitions]]).
-* Version 3 includes a `metrics` file option to enable incremental loads since the last run. (See [[Incremental loads using a metrics file]]).
+* Version 3 includes a `metrics` file option to enable incremental loads since the last run. (See [[Metrics]]).
 * Version 3 includes a `sync` action which compares `sys_updated_on` to determine which records need to be updated, inserted or deleted. (See [[Action]]).
 * While the `dialect` option is still supported, it is no longer required. By default the code will select a dialect from the templates file based on the JDBC URL.
 
