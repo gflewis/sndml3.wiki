@@ -33,7 +33,7 @@ java -jar <var>jarfile</var> -p <var>profile</var> -t cmn_location
 
 At this point you should see the loader issue a `CREATE TABLE` statement for `cmn_location` and it should start loading the table with data.If you run the loader a second time it will detect that `cmn_location` already exists, so no `CREATE TABLE` will be issued.
 
-We chose `cmn_location` because it is typically a small. However, the command should work with any ServiceNow table.
+We chose `cmn_location` because it is typically small. However, the command should work with any ServiceNow table.
 
 The `-t` command line option is fine for testing connectivity or loading small tables. But in most cases you will want to create a [[YAML Configuration]] file which is specified with the `-y` command line option.
 
