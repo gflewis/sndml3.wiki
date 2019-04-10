@@ -17,7 +17,7 @@ This action deletes records in the target table if those records have been delet
 This action is typically combined with the `since` parameter, in which case the query will filter on `sys_audit_delete.sys_created_on`.
 
     tables
-    - {name: change_task, action: delete, since: last}
+    - {name: change_task, action: prune, since: last}
 
 Note that the Prune action is dependent on the audit records, so Prune cannot be used for a table which is not audited. In addition, Prune cannot be used for a table such as `task` which has been subclassed, because the table name in the audit record will be the subclass name (_e.g._ `change_task`).
 
