@@ -53,9 +53,6 @@ Specify the name for this load. This value will also be used as the default for 
 
 ### PageSize
 
-### OrderBy
-This is a the name of a field, or a comma-separated list of fields names. Any field name may be prefixed by a "+" or a "-" to indicate ascending (default) or descending respectively. The default value is `sys_created_on,sys_id`. To cancel the default (_i.e._ specify no OrderBy), use `orderby: void`.
-
 ### Since
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#filter).
 
