@@ -4,7 +4,6 @@
 * [MaxRows](#maxrows)
 * [MinRows](#minrows)
 * [Name](#name)
-* [OrderBy](#orderby)
 * [Partition](#partition)
 * [PageSize](#pagesize)
 * [Since](#since)
