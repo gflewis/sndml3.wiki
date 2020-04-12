@@ -42,6 +42,8 @@ This is an encoded query which will be used to restrict what is loaded. Please r
 ### Name
 Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target).
 
+The relationship between **Name**, **Source** and **Target** is a bit confusing, so use this rule of thumb: If the source and target table names are the same, then specify **Name** and omit **Source** and **Target**; but if the source and target table names are different, then specify **Source** and **Target** and omit **Name**.
+
 ### MaxRows
 
 ### MinRows
