@@ -7,6 +7,10 @@ The ServiceNow Data Mart Loader is a Java command-line application which uses th
 * [[YAML Configuration]] - About YAML files
 ### Reference
 * [[Connection Profile]]
+* [[Global Settings]]
+* [[Table Settings]]
 ### Use Cases
+* [[Partition]] - Loading historical data from large tables
+* [[Metrics]] - Performing Incremental loads since the last run
 
 This program is freely distributed software. You are welcome to redistribute and/or modify it. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, explicit or implied. 
