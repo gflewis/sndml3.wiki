@@ -2,13 +2,17 @@
 
 This is the default action (unless `truncate: true` is specified). It is effectively an Update/Insert. The loader will first try to update the target table based on the primary key (`sys_id`). If the update is unsuccessful because the target record is missing then an insert will be performed.
 
-This action may be combined with `created`, `since` or `filter`. For large tables the use of `partition` is recommended.
+This action may be combined with `created`, `since`, `filter` or `partition`. 
+
+For incremental loads since the last run refer to [[Metrics]]. 
 
 ## Action: Insert
 
 This is the default action if `truncate: true` is specified. The loader will insert the record into the target table. If a primary key violation occurs then the record will be skipped.
 
-This action may be combined with `created`, `since` or `filter`. For large tables the use of `partition` is recommended.
+This action may be combined with `created`, `since`, `filter` or `partition`.
+
+For loading history from large tables refer to [[Partition]].
 
 ## Action: Prune
 
