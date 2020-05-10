@@ -4,7 +4,7 @@ The ServiceNow Data Mart Loader is a Java command-line application which uses th
 #### Tutorial
 * [[About]] - About SNDML
 * [[Getting Started]] - Install and test the application using a MySQL database
-* [[YAML Configuration]] - About YAML files
+* [[YAML Configuration]]
 #### Reference
 * [[Connection Profile]]
 * [[Global Settings]]
