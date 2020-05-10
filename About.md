@@ -10,3 +10,6 @@ This site provides pre-built JAR files for Oracle, Microsoft SQL Server, MySQL a
 * Periodic synchronization to account for any differences including record deletions (`action: sync`)
 
 This program is freely distributed software. You are welcome to redistribute and/or modify it. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, explicit or implied. 
+
+## Next
+[[Getting Started]]
