@@ -25,7 +25,7 @@ If you are using a database that supports schemas (<i>e.g.</i> Oracle or Postgre
 
 Be sure to verify that the designated database user has `CREATE TABLE` permissions.
 
-To test Datamart Loader type the following command:
+To test the Datamart Loader type the following command:
 
 <pre>
 java -jar <var>jarfile</var> -p <var>profile</var> -t cmn_location
