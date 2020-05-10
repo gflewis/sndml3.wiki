@@ -50,7 +50,12 @@ The relationship between **Name**, **Source** and **Target** is a bit confusing,
 
 ### Partition
 
-[[Historical loads using partitions]]
+The [[Partition]] option is used when loading history from large task based tables.
+
+#### Example
+    # Load all incidents since the beginning of time
+    tables:
+    - {name: incident, action: insert, partition: month}
 
 ### PageSize
 
