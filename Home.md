@@ -1,6 +1,6 @@
 The ServiceNow Data Mart Loader is a Java command-line application which uses the ServiceNow REST API to extract meta-data and data from ServiceNow. The Loader creates tables in an SQL database based on meta-data extracted from ServiceNow. It supports a variety of load and synchronization operation. 
 
-### Contents of this site
+### Contents
 #### Tutorial
 * [[About]] - About SNDML
 * [[Getting Started]] - Install and test the application using a MySQL database
