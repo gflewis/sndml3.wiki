@@ -31,7 +31,7 @@ To test Datamart Loader type the following command:
 java -jar <var>jarfile</var> -p <var>profile</var> -t cmn_location
 </pre>
 
-At this point you should see the loader issue a `CREATE TABLE` statement for `cmn_location` and it should start loading the table with data.If you run the loader a second time it will detect that `cmn_location` already exists, so no `CREATE TABLE` will be issued.
+At this point you should see the loader issue a `CREATE TABLE` statement for `cmn_location` and it should start loading the table with data. If you execute the command a second time it will detect that `cmn_location` already exists, so no `CREATE TABLE` will be issued.
 
 We chose `cmn_location` because it is typically small. However, the command should work with any ServiceNow table.
 
