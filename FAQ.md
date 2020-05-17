@@ -1,3 +1,11 @@
+### How can I keep my SQL table up to date without reloading everything?
+
+Use a [[Metrics]] file to keep track of the last time the loader ran, and specify `since: last` to only load records inserted or updated since the last run.
+
+OR
+
+Use `action: sync` to compare the timestamps (`sys_updated_on`) between the source and the target.
+
 ### What if the name of a ServiceNow field is longer than the database field name limit?
 
 You can rename a field by editing the `fieldmaps` section of `sqltemplates.xml` as describe in [[Templates]].
