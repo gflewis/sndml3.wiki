@@ -29,6 +29,8 @@ Note that the Prune action is dependent on the audit records, so Prune cannot be
 
 This action compares the timestamps (`sys_updated_on`) in the source and target tables and based on this comparison it will insert, update, or delete the target record. The target record will be skipped if `sys_updated_on` matches.
 
-This action may be combined with a `created` parameter. Use of `since` and `filter` is **not** permitted.
+This action may be combined with a `created` parameter if you only want to compare records created since a certain date. Use of `since` and `filter` is **not** permitted.
 
 For large tables the use of `partition` is recommended.
+
+**Warning:** `action: sync` does **NOT** do a full record compare.
