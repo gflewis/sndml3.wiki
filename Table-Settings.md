@@ -4,8 +4,8 @@
 * [MaxRows](#maxrows)
 * [MinRows](#minrows)
 * [Name](#name)
-* [Partition](#partition)
 * [PageSize](#pagesize)
+* [Partition](#partition)
 * [Since](#since)
 * [Source](#source)
 * [SQLAfter](#sqlafter)
@@ -48,6 +48,15 @@ The relationship between **Name**, **Source** and **Target** is a bit confusing,
 
 ### MinRows
 
+### PageSize
+
+Records are normally processed in chunks of 200 at a time. If you are loading a table that has a small number of fields, you can improve the performance by using a larger page size.
+
+#### Example
+
+    tables:
+    - {name: sys_user_grmember, action: insert, truncate: true, pagesize: 1000}
+
 ### Partition
 
 The [[Partition]] option is used when loading history from large task based tables.
@@ -56,8 +65,6 @@ The [[Partition]] option is used when loading history from large task based tabl
     # Load all incidents since the beginning of time
     tables:
     - {name: incident, action: insert, partition: month}
-
-### PageSize
 
 ### Since
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#filter).
