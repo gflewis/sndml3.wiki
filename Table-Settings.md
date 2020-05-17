@@ -46,7 +46,11 @@ The relationship between **Name**, **Source** and **Target** is a bit confusing,
 
 ### MaxRows
 
+The loader will fail if this number of records is exceeded.
+
 ### MinRows
+
+The loader will fail if fewer than this number of records are processed.
 
 ### PageSize
 
