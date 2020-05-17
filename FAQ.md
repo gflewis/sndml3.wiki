@@ -4,7 +4,7 @@ Use a [[Metrics]] file to keep track of the last time the loader ran, and specif
 
 OR
 
-Use `action: sync` to compare the timestamps (`sys_updated_on`) between the source and the target.
+Use `action: sync` to compare timestamps (`sys_updated_on`) between the source and the target.
 
 ### What if the name of a ServiceNow field is longer than the database field name limit?
 
