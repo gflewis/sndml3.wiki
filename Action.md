@@ -14,6 +14,16 @@ This action may be combined with `created`, `since`, `filter` or `partition`.
 
 For loading history from large tables refer to [[Partition]].
 
+## Action: Sync
+
+This action compares the timestamps (`sys_updated_on`) in the source and target tables and based on this comparison it will insert, update, or delete the target record. The target record will be skipped if `sys_updated_on` matches.
+
+This action may be combined with a `created` parameter if you only want to compare records created since a certain date. Use of `since` and `filter` is **not** permitted.
+
+For large tables the use of `partition` is recommended.
+
+**Warning:** `action: sync` does **NOT** do a full record compare.
+
 ## Action: Prune
 
 This action deletes records in the target table if those records have been deleted in the source table. The list of deleted records is determined by reading `sys_audit_delete`.
@@ -24,13 +34,3 @@ This action is typically combined with the `since` parameter, in which case the 
     - {name: change_task, action: prune, since: last}
 
 Note that the Prune action is dependent on the audit records, so Prune cannot be used for a table which is not audited. In addition, Prune cannot be used for a table such as `task` which has been subclassed, because the table name in the audit record will be the subclass name (_e.g._ `change_task`).
-
-## Action: Sync
-
-This action compares the timestamps (`sys_updated_on`) in the source and target tables and based on this comparison it will insert, update, or delete the target record. The target record will be skipped if `sys_updated_on` matches.
-
-This action may be combined with a `created` parameter if you only want to compare records created since a certain date. Use of `since` and `filter` is **not** permitted.
-
-For large tables the use of `partition` is recommended.
-
-**Warning:** `action: sync` does **NOT** do a full record compare.
