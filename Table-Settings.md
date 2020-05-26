@@ -17,8 +17,8 @@
 Action is set to one of the following values:
 * `update` - The loader will update an existing record based on the `sys_id`. If no record exists a new one will be inserted.
 * `insert` - The loader will insert a new record. If there is is a constraint violation (_e.g._ duplicate key) then the record will be skipped.
-* `prune` - The loader will scan `sys_audit_delete` and delete from the target any records which have been deleted in the source.
 * `sync` - The loader will compare the values for `sys_updated_on` and insert, update, delete or skip target records as appropriate.
+* `prune` - The loader will scan `sys_audit_delete` and delete from the target any records which have been deleted in the source.
 
 The default action is `update` unless `truncate` is true, in which case the default action is `insert`.
 
@@ -46,11 +46,13 @@ The relationship between **Name**, **Source** and **Target** is a bit confusing,
 
 ### MaxRows
 
-The loader will fail if this number of records is exceeded.
+The loader will fail if this number of records is exceeded. 
+You may want to use this option to prevent the loader from running too long if an unexpectedly large number of rows are encountered.
 
 ### MinRows
 
 The loader will fail if fewer than this number of records are processed.
+You may want to use this option if you are concerned that unexpected ACLs could block the loader from functioning correctly.
 
 ### PageSize
 
