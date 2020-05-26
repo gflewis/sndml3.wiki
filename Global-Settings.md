@@ -30,9 +30,7 @@ Specification of a metrics file. For additional information refer to [[Metrics]]
     metrics: /sndml/profile/user.metrics
 
 ## Templates
-Specification of an alternate templates file to be substituted for the built-in file `templates.xml`. For additional information refer to [[Templates]].
-
-As of 3.2, specification of an alternate template file in the YAML is not permitted. Please use the `datamart.templates` connection profile property.
+As of 3.2, specification of an alternate template file in the YAML is not permitted. Please use the `datamart.templates` [[Connection Profile]] property as described in [[Templates]].
 
 ## Threads
 Causes tables to be loaded in parallel (in separate threads). This parameter has no effect unless it is greater than 1.
