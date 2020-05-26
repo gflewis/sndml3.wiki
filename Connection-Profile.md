@@ -25,6 +25,8 @@ If you are using a database that supports schemas (<i>e.g.</i> Oracle or Postgre
 
 You can create a modified version of the file `templates.xml` as described in [[Templates]] and instruct the loader to use your modified file by setting `datamart.templates` to the file name.
 
+    datamart.templates=mytemplates.xml
+
 If the value of a property is enclosed in backticks, then it will be passed to `Runtime.exec()` for evaluation. For example, if you have the LastPass CLI installed in `/usr/local/bin`, then you may be able to do something like this:
 
     servicenow.password=`/usr/local/bin/lpass show --password my.servicenow.password`
