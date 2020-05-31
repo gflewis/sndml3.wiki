@@ -32,10 +32,11 @@ If the value of a property is enclosed in backticks, then it will be passed to `
 
 ## Advanced Settings
 🚧 Under Construction for 3.1.2 🚧 
-| Property Name | Default Value | Description |
-| ------------- | ------------- | ----------- |
-| `datamart.templates` | | The name of an XML file to replace `templates.xml`. For information refer to [[Templates]]. |
-| `loader.metrics_folder` | | The name of a directory where metrics files are located. For information refer to [[Metrics]]. |
-| `loader.warn_on_truncate` | **true** | A warning will be written to the log whenever a field is truncated when written to the database. |
-| `servicenow.verify_session` | **true** | At startup the loader will verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. |
-| `servicenow.verify_timezone` | **false** | An exception will be thrown if the ServiceNow user time zone is not "GMT". |
+| Property Name | Description |
+| ------------- | ----------- |
+| `datamart.dialect` | Specifies a section in the file sqltemplates.xml. If not specified, the loader will establish a match based on the <drivers> element of the template and the JDBC prefix of the datamart URL. |
+| `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplstes.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
+| `loader.metrics_folder` | The name of a directory where metrics files are located. If not specified, metrics files will be relative to the current working directory. For information refer to [[Metrics]]. |
+| `loader.warn_on_truncate` | Causes a warning will be written to the log whenever a field is truncated when written to the database. Default is **true**. |
+| `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
+| `servicenow.verify_timezone` | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
