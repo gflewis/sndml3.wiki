@@ -38,7 +38,7 @@ If the value of a property is enclosed in backticks, then it will be passed to `
 🚧 Under Construction for 3.1.2 🚧 
 | Property Name | Default Value | Description |
 | ------------- | ------------- | ----------- |
-| `servicenow.verify_session` | true | At startup the loader will verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. |
-| `servicenow.verify_timezone` | false | An exception will be thrown if the ServiceNow user time zone is not "GMT". |
+| `datamart.templates` | _null_ | The name of an XML file to replace `templates.xml`. For information refer to [[Templates]]. |
 | `loader.metrics_folder` | _null_ | Directory where metrics files are located. |
-| `loader.warn_on_truncate` | |
+| `loader.warn_on_truncate` | **true** | A warning will be written to the log whenever a field is truncated when written to the database. || `servicenow.verify_session` | **true** | At startup the loader will verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. |
+| `servicenow.verify_timezone` | **false** | An exception will be thrown if the ServiceNow user time zone is not "GMT". |
