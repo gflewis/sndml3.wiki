@@ -1,3 +1,4 @@
+## Connection Profile
 The Connection Profile is a properties file that looks like this:
 
     servicenow.instance=dev00000
@@ -27,7 +28,16 @@ You can create a modified version of the file `templates.xml` as described in [[
 
     datamart.templates=mytemplates.xml
 
+## Password Substitution
 If the value of a property is enclosed in backticks, then it will be passed to `Runtime.exec()` for evaluation. For example, if you have the LastPass CLI installed in `/usr/local/bin`, then you may be able to do something like this:
 
     servicenow.password=`/usr/local/bin/lpass show --password my.servicenow.password`
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
+
+## Advanced Settings
+🚧 Under Construction for 3.1.2 🚧 
+| Property Name | Default Value | Description |
+| ------------- | ------------- | ----------- |
+| `servicenow.verify_session` | false | An exception will be thrown if the ServiceNow user time zone is not "GMT" |
+| `loader.metrics_folder` | null | Directory where metrics files are located | 
+| `loader.warn_on_truncate` | |
