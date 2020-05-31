@@ -1,3 +1,6 @@
+## Under Construction 🚧 
+This page is being restructured for changes in 3.1.2.
+
 ## Introduction
 Global settings may be specified in one of three ways:
 
