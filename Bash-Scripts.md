@@ -8,20 +8,20 @@ These scripts assume that the environment variable `$SNDML_HOME` is the name of 
 | pom.xml | Maven POM file |
 | src/ | Location of Java source code |
 | target/ | Location of JAR files |
-| config/ | Configurations directory (excluded in .gitignore) |
-| config/xxxxx/ | `SNDML_CONFIG` |
-| config/xxxxx/.sndml_profile | `SNDML_PROFILE` |
-| config/xxxxx/yaml/ | Location of YAML files |
-| config/xxxxx/metrics/ | Location of metrics files |
-| config/xxxxx/log/ | Location of log files |
+| configs/ | Configurations directory (excluded in .gitignore) |
+| configs/xxxxx/ | `SNDML_CONFIG` |
+| configs/xxxxx/.sndml_profile | `SNDML_PROFILE` |
+| configs/xxxxx/yaml/ | Location of YAML files |
+| configs/xxxxx/metrics/ | Location of metrics files |
+| configs/xxxxx/log/ | Location of log files |
 
 The steps to create this structure are as follows.
 
 1. In your `.profile` or `.bash_profile`, set the variable **$SNDML_HOME** to the directory where you have installed the SDNDL files.
 2. Add `$SNDML_HOME/bin` to your **PATH**.
-3. Add `/config/` to your `.gitignore` file.
-4. Within **$SNDML_HOME** create a directory named `config`.
-5. Within `config` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration. We will assume that you called it `mydev`.
+3. Add `/configs/` to your `.gitignore` file.
+4. Within **$SNDML_HOME** create a directory named `configs`.
+5. Within `configs` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration. We will assume that you called it `mydev`.
 6. Within this directory create a [[Connection Profile]] named `.sndml_profile`.
 7. Create subdirectories named `yaml`, `metrics` and `log`.
 8. Place your **YAML** files in the `yaml` directory. Each file should have a `.yaml` extension.
@@ -29,12 +29,12 @@ The steps to create this structure are as follows.
 ### load-fg _config_ _yamlfile_
 Run the loader in foreground. 
 #### Example
-Load using `$SNDML_HOME/config/mydev/yaml/incident_load.yaml`
+Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
     load-fg mydev incident_load
 
 ### load-bg _config_ _yamlfile_
 Run the loader in background using `nohup`. Output will be sent to the `log` directory.
 
 #### Example
-Load using `$SNDML_HOME/config/mydev/yaml/incident_load.yaml`
+Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
     load-bg mydev incident_load
