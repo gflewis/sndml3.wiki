@@ -1,6 +1,6 @@
 ## Date Format
 
-Dates and timestamps must be in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS" format. Dates and timestamps are assumed to be UTC. For additional details refer to [[Time Zone]]
+Dates and timestamps must be in "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS" format. Dates and timestamps are assumed to be UTC. For additional details refer to [[Time Zone]].
 
 ## Variables
 
