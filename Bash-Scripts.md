@@ -17,7 +17,7 @@ These scripts assume that the environment variable `$SNDML_HOME` is the name of 
 
 The steps to create this structure are as follows.
 
-1. In your `.profile` or `.bash_profile`, set the variable `$SNDML_HOME` to the directory where you have installed the SDNDM files.
+1. In your `.profile` or `.bash_profile`, set the variable **$SNDML_HOME** to the directory where you have installed the SDNDM files.
 2. Add `/config/` to your `.gitignore` file.
 3. Within **$SNDML_HOME** create a directory named `config`.
 4. Within `config` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration.
