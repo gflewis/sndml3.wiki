@@ -5,7 +5,7 @@ These scripts assume that the environment variable `$SNDML_HOME` is the name of 
 
 | File or directory | Description |
 | ----------------- | ----------- |
-| pom.xml | Maven Project Object Model |
+| pom.xml | Maven POM file |
 | src/ | Location of Java source code |
 | target/ | Location of JAR files |
 | config/ | Configurations directory (excluded in .gitignore) |
