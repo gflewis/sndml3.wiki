@@ -1,19 +1,26 @@
-## 🚧 Under construction for 3.1.2 🚧 
-The `bin` directory contains a collection of `bash` scripts for running SNDML.
+## 🚧 Under Construction - Subject to Change 🚧 
+The `bin` directory contains a collection of `bash` scripts for running SNDML. This structure allows for multiple SNDML configurations.
 
 These scripts assume that the environment variable `$SNDML_HOME` is the name of the directory where SNDML has been installed, and that within `$SNDML_HOME` the following structure exists.
 
 | File or directory | Description |
 | ----------------- | ----------- |
 | pom.xml | Maven Project Object Model |
-| src/ | Location of source code |
+| src/ | Location of Java source code |
 | target/ | Location of JAR files |
-| profiles/ | Profiles directory (excluded in .gitignore) |
-| profiles/xxxxx/ | `SNDML_BASE` |
-| profiles/xxxxx/.sndml_profile | `SNDML_PROFILE` |
-| profiles/xxxxx/yaml/ | Location of yaml files |
-| profiles/xxxxx/metrics/ | Location of metrics files |
-| profiles/xxxxx/log/ | Location of log files |
+| config/ | Configurations directory (excluded in .gitignore) |
+| config/xxxxx/ | `SNDML_CONFIG` |
+| config/xxxxx/.sndml_profile | `SNDML_PROFILE` |
+| config/xxxxx/yaml/ | Location of YAML files |
+| config/xxxxx/metrics/ | Location of metrics files |
+| config/xxxxx/log/ | Location of log files |
+
+The steps to create this structure are as follows.
 
 1. In your `.profile` or `.bash_profile`, set the variable `$SNDML_HOME` to the directory where you have installed the SDNDM files.
-2. Add `/profiles/` to your `.gitignore` file.
+2. Add `/config/` to your `.gitignore` file.
+3. Within **$SNDML_HOME** create a directory named `config`.
+4. Within `config` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration.
+5. Within this directory create a [[Connection Profile]] named `.sndml_profile`.
+6. Create subdirectories named `yaml`, `metrics` and `log`.
+7. Place your **YAML** files in the `yaml` directory. Each file should have a `.yaml` extension.
