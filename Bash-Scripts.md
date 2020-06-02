@@ -17,10 +17,24 @@ These scripts assume that the environment variable `$SNDML_HOME` is the name of 
 
 The steps to create this structure are as follows.
 
-1. In your `.profile` or `.bash_profile`, set the variable **$SNDML_HOME** to the directory where you have installed the SDNDM files.
-2. Add `/config/` to your `.gitignore` file.
-3. Within **$SNDML_HOME** create a directory named `config`.
-4. Within `config` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration.
-5. Within this directory create a [[Connection Profile]] named `.sndml_profile`.
-6. Create subdirectories named `yaml`, `metrics` and `log`.
-7. Place your **YAML** files in the `yaml` directory. Each file should have a `.yaml` extension.
+1. In your `.profile` or `.bash_profile`, set the variable **$SNDML_HOME** to the directory where you have installed the SDNDL files.
+2. Add `$SNDML_HOME/bin` to your **PATH**.
+3. Add `/config/` to your `.gitignore` file.
+4. Within **$SNDML_HOME** create a directory named `config`.
+5. Within `config` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration. We will assume that you called it `mydev`.
+6. Within this directory create a [[Connection Profile]] named `.sndml_profile`.
+7. Create subdirectories named `yaml`, `metrics` and `log`.
+8. Place your **YAML** files in the `yaml` directory. Each file should have a `.yaml` extension.
+
+## load-fg _config_ _yamlfile_
+Run the loader in foreground. 
+### Example
+Load using `$SNDML_HOME/config/mydev/yaml/incident_load.yaml`
+    load-fg mydev incident_load
+
+## load-bg _config_ _yamlfile_
+Run the loader in background using `nohup`. Output will be sent to the `log` directory.
+
+### Example
+Load using `$SNDML_HOME/config/mydev/yaml/incident_load.yaml`
+    load-bg mydev incident_load
