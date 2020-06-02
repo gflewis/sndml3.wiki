@@ -24,7 +24,7 @@ If you are using a database that supports schemas (<i>e.g.</i> Oracle or Postgre
 
     datamart.schema=sndm
 
-## Variable Substitution
+## Variable Substitution 🚧 
 🚧 Under Construction for 3.1.2 🚧 
 
 The loader will interpolate environment variables using the notation `${varname}`. For example, if the environment variable `SNDML_BASE` has been defined, then you can do something like this:
@@ -36,7 +36,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
     servicenow.password=`/usr/local/bin/lpass show --password my.servicenow.password`
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
 
-## Advanced Settings
+## Advanced Settings 🚧 
 🚧 Under Construction for 3.1.2 🚧 
 | Property Name | Description |
 | ------------- | ----------- |
