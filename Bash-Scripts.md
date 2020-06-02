@@ -26,15 +26,15 @@ The steps to create this structure are as follows.
 7. Create subdirectories named `yaml`, `metrics` and `log`.
 8. Place your **YAML** files in the `yaml` directory. Each file should have a `.yaml` extension.
 
-## load-fg _config_ _yamlfile_
+### load-fg _config_ _yamlfile_
 Run the loader in foreground. 
-### Example
+#### Example
 Load using `$SNDML_HOME/config/mydev/yaml/incident_load.yaml`
     load-fg mydev incident_load
 
-## load-bg _config_ _yamlfile_
+### load-bg _config_ _yamlfile_
 Run the loader in background using `nohup`. Output will be sent to the `log` directory.
 
-### Example
+#### Example
 Load using `$SNDML_HOME/config/mydev/yaml/incident_load.yaml`
     load-bg mydev incident_load
