@@ -52,7 +52,7 @@ You may want to use this option to prevent the loader from running too long if a
 ### MinRows
 
 The loader will fail if fewer than this number of records are processed.
-You may want to use this option if you are concerned that unexpected ACLs could block the loader from functioning correctly.
+Since the loader normally dies with an HTTP 403 error if the table cannot be read, the purpose of this option is unclear.
 
 ### PageSize
 
