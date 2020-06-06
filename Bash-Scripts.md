@@ -30,6 +30,12 @@ Most of the `bash` scripts require two arguments, the first of which is either t
 
     load-fg . incident
 
+## generate-create _config_ _tablename_
+Print the SQL that would be used to create the SQL table. (The table is not actually created.)
+#### Example
+
+    generate-create . incident
+
 ## load-fg _config_ _yamlfile_
 Run the loader in foreground. 
 #### Example
