@@ -40,7 +40,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | Property Name | Description |
 | ------------- | ----------- |
 | `datamart.dialect` | Specifies a section in the file sqltemplates.xml. If not specified, the loader will establish a match based on the <drivers> element of the template and the JDBC prefix of the datamart URL. |
-| `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplstes.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
+| `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
 | `loader.metrics_folder`🔸 | The name of a directory where metrics files are located. If not specified, metrics files will be relative to the current working directory. For information refer to [[Metrics]]. |
 | `loader.warn_on_truncate` | Causes a warning will be written to the log whenever a field is truncated when written to the database. Default is **true**. |
 | `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
