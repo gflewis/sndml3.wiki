@@ -1,3 +1,4 @@
+## Bash Scripts
 The `bin` directory contains a collection of `bash` scripts for running SNDML. This structure allows for multiple SNDML configurations.
 
 These scripts assume that the environment variable `$SNDML_HOME` is the name of the directory where SNDML has been installed, and that within `$SNDML_HOME` the following structure exists.
@@ -25,15 +26,21 @@ The steps to create this structure are as follows.
 7. Create subdirectories named `yaml`, `metrics` and `log`.
 8. Place your **YAML** files in the `yaml` directory. Each file should have a `.yaml` extension.
 
-### load-fg _config_ _yamlfile_
+Most of the `bash` scripts require two arguments, the first of which is either the name of a config directory or the path of a config directory. If the config directory is the current directory, then you can use a period. For example:
+
+    load-fg . incident
+
+## load-fg _config_ _yamlfile_
 Run the loader in foreground. 
 #### Example
 Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
+
     load-fg mydev incident_load
 
-### load-bg _config_ _yamlfile_
+## load-bg _config_ _yamlfile_
 Run the loader in background using `nohup`. Output will be sent to the `log` directory.
 
 #### Example
 Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
+
     load-bg mydev incident_load
