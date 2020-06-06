@@ -23,7 +23,9 @@ The steps to create this structure are as follows.
 5. Within `configs` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration. We will assume that you called it `mydev`.
 6. Within this directory create a [[Connection Profile]] named `.sndml_profile`.
 7. Create subdirectories named `yaml`, `metrics` and `log`.
-8. Place your **YAML** files in the `yaml` directory. Each file should have a `.yaml` extension.
+8. Place your YAML files in the `yaml` directory. Each file should have a `.yaml` extension.
+
+If you have multiple configurations that share the same set of YAML files, then `yaml` might not be a directory. It might be a symbolic link to a shared directory.
 
 Most of the `bash` scripts require two arguments, the first of which is either the name of a config directory or the path of a config directory. If the config directory is the current directory, then you can use a period. For example:
 
