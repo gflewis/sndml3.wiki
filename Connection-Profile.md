@@ -26,7 +26,7 @@ If you are using a database that supports schemas (<i>e.g.</i> Oracle or Postgre
 
 ## Variable Substitution 
 
-🔸 The loader will interpolate environment variables using the notation `${varname}`. For example, if the environment variable `SNDML_CONFIG` has been defined, then you can do something like this:
+As of 3.1.2 the loader will interpolate environment variables using the notation `${varname}`. For example, if the environment variable `SNDML_CONFIG` has been defined, then you can do something like this:
 
     loader.metrics_folder=${SNDML_CONFIG}/metrics
 
