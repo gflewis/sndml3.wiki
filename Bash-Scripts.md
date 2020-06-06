@@ -50,3 +50,10 @@ Run the loader in background using `nohup`. Output will be sent to the `log` dir
 Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
 
     load-bg mydev incident_load
+
+## load-table _config_ _tablename_
+Load a table. This is equivalent to the `-t` command line option.
+#### Example
+
+    load-table mydev incident
+
