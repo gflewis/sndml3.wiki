@@ -1,4 +1,3 @@
-## Bash Scripts
 The `bin` directory contains a collection of `bash` scripts for running SNDML. This structure allows for multiple SNDML configurations.
 
 These scripts assume that the environment variable `$SNDML_HOME` is the name of the directory where SNDML has been installed, and that within `$SNDML_HOME` the following structure exists.
@@ -30,30 +29,32 @@ Most of the `bash` scripts require two arguments, the first of which is either t
 
     load-fg . incident_load
 
-## <tt>generate-create <var>config</var> _tablename_</tt>
+### <tt>generate-create <var>config</var> _tablename_</tt>
 Print the SQL that would be used to create the SQL table. (The table is not actually created.)
-##### Example
+###### Example
 
     generate-create . incident
 
-## <tt>load-fg <var>config</var> <var>yamlfile</var></tt>
+### <tt>load-fg <var>config</var> <var>yamlfile</var></tt>
 Run the loader in foreground. 
-#### Example
+##### Example
 Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
 
     load-fg mydev incident_load
 
-## <tt>load-bg <var>config</var> <var>yamlfile</var></tt>
+### <tt>load-bg <var>config</var> <var>yamlfile</var></tt>
 Run the loader in background using `nohup`. Output will be sent to the `log` directory.
 
-#### Example
+##### Example
 Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
 
     load-bg mydev incident_load
 
-## <tt>load-table <var>config</var> <var>tablename</var></tt>
+### <tt>load-table <var>config</var> <var>tablename</var></tt>
 Load a table. This is equivalent to the `-t` command line option.
 #### Example
 
     load-table mydev incident
 
+### <tt>sndml-setup</tt>
+Defines functions which are used by the other scripts on this page.
