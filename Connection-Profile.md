@@ -35,7 +35,6 @@ If the entire property value is enclosed in backticks, then it will be passed to
     servicenow.password=`/usr/local/bin/lpass show --password my.servicenow.password`
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
 
-🔸 new in 3.1.2
 ## Advanced Settings
 | Property Name | Description |
 | ------------- | ----------- |
@@ -46,4 +45,4 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
 | `servicenow.verify_timezone`🔸 | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
 
-🔸 new in 3.1.2
+🔸 indicates this feature is new in 3.1.2
