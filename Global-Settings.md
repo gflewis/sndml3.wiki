@@ -1,39 +1,11 @@
-## Under Construction 🚧 
-This page is being restructured for changes in 3.1.2.
-
 ## Introduction
-Global settings may be specified in one of three ways:
-
-1. [[YAML Configuration]]
-2. [[Connection Profile]]
-3. Java System Property
-
-A Connection Profile setting will override the YAML Configuration File and a Java System Property will override a Connection Profile property.
-
-The following global settings are available.
-
-| YAML Setting | Connection Profile | System Property | Type |
-|--------------|------------------|-----------------|------|
-| [Dialect](#dialect) :warning: | datamart.dialect | datamart.dialect :warning: | String |
-| [Metrics](#metrics) | loader.metrics :warning: | loader.metrics :warning: | File path |
-| [Templates](#templates) :warning: | datamart.templates | datamart.templates :warning:| File path |
-| [Threads](#threads) | loader.threads | loader.threads | Integer |
-| [Verify](#verify) :anguished:  | loader.verify :anguished: | loader.verify :anguished: | true/false |
-
-* :warning: Deprecated.
-* :anguished: Not yet implemented.
-
-## Dialect
-Specifies a section in the file `sqltemplates.xml`. If not specified, the application will establish a match based on the `<drivers>` element of the template and the JDBC prefix of the datamart URL.
+As of version 3.1.2, the only supported YAML file global settings are `metrics` and `threads`. Other settings must be specified in the [[Connection Profile]].
 
 ## Metrics
 Specification of a metrics file. For additional information refer to [[Metrics]].
 
 #### Example
     metrics: /sndml/profile/user.metrics
-
-## Templates
-As of 3.2, specification of an alternate template file in the YAML is not permitted. Please use the `datamart.templates` [[Connection Profile]] property as described in [[Templates]].
 
 ## Threads
 Causes tables to be loaded in parallel (in separate threads). This parameter has no effect unless it is greater than 1.
@@ -44,7 +16,3 @@ Causes tables to be loaded in parallel (in separate threads). This parameter has
     threads: 3
     tables: [problem, incident, change_request] 
 
-## Verify
-If `true` then the application will attempt to verify access to requisite meta-data tables in the ServiceNow instance. This verification will occur at startup, prior to the load process. :anguished:
-
-:anguished: Not yet implemented
