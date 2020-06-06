@@ -28,7 +28,7 @@ The steps to create this structure are as follows.
 
 Most of the `bash` scripts require two arguments, the first of which is either the name of a config directory or the path of a config directory. If the config directory is the current directory, then you can use a period. For example:
 
-    load-fg . incident
+    load-fg . incident_load
 
 ## generate-create _config_ _tablename_
 Print the SQL that would be used to create the SQL table. (The table is not actually created.)
