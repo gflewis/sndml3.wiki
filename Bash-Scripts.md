@@ -30,20 +30,20 @@ Most of the `bash` scripts require two arguments, the first of which is either t
 
     load-fg . incident_load
 
-## generate-create _config_ _tablename_
+## <tt>generate-create <var>config</var> _tablename_</tt>
 Print the SQL that would be used to create the SQL table. (The table is not actually created.)
-#### Example
+##### Example
 
     generate-create . incident
 
-## load-fg _config_ _yamlfile_
+## <tt>load-fg <var>config</var> <var>yamlfile</var></tt>
 Run the loader in foreground. 
 #### Example
 Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
 
     load-fg mydev incident_load
 
-## load-bg _config_ _yamlfile_
+## <tt>load-bg <var>config</var> <var>yamlfile</var></tt>
 Run the loader in background using `nohup`. Output will be sent to the `log` directory.
 
 #### Example
@@ -51,7 +51,7 @@ Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
 
     load-bg mydev incident_load
 
-## load-table _config_ _tablename_
+## <tt>load-table <var>config</var> <var>tablename</var></tt>
 Load a table. This is equivalent to the `-t` command line option.
 #### Example
 
