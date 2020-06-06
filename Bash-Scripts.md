@@ -10,7 +10,7 @@ These scripts assume that the environment variable `$SNDML_HOME` is the name of 
 | target/ | Location of JAR files |
 | configs/ | Configurations directory (excluded in .gitignore) |
 | configs/xxxxx/ | `SNDML_CONFIG` |
-| configs/xxxxx/.sndml_profile | `SNDML_PROFILE` |
+| configs/xxxxx/.sndml_profile | `SNDML_PROFILE` - [[Connection Profile]] |
 | configs/xxxxx/yaml/ | Location of YAML files |
 | configs/xxxxx/metrics/ | Location of metrics files |
 | configs/xxxxx/log/ | Location of log files |
