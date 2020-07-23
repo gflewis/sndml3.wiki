@@ -1,4 +1,4 @@
-JUnit tests rely on a property file names `src/test/resouces/junit.properties`. These tests are designed to be run against a ServiceNow Personal Developer Instance (PDI). Some tests will update the ServiceNow instance, so you should not use a production ServiceNow instance for JUnit tests.
+JUnit tests rely on a property file named `src/test/resouces/junit.properties`. These tests are designed to be run against a ServiceNow Personal Developer Instance (PDI). Some tests will update the ServiceNow instance, so you should not use a production ServiceNow instance for JUnit tests.
 
 JUnit tests assume a directory structure as described in [[Bash Scripts]]. Some JUnit tests are designed to run against multiple database (_e.g._ MySQL, Oracle, etc.), so these tests will require multiple [[connection profiles|Connection Profile]]. The list of configuration directories is specified in the property `junit.datamart.profile_list`.
 
