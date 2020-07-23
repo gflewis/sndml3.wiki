@@ -28,7 +28,7 @@ For additional information see [[Dates and Date Ranges]].
     - {name: incident, since: last}
 
 ## Created since last run
-Some system tables do not have a `sys_updated_on` field because the records are never updated after their initial creation. For these tables you can use `created: last` to load records insertion since the last run.
+Some system tables do not have a `sys_updated_on` field because the records are never updated after their initial creation. For these tables you can use `created: last` to load records inserted since the last run.
 
 ## Incremental Deletes
 The `since: last` option can also be used with the `prune` action. The `prune` action reads `sys_audit_delete` to determine which records have been deleted.
