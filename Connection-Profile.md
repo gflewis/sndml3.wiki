@@ -18,15 +18,15 @@ At a minimum, the connection profile must contain the six values shown above, bu
 
 ## Database Schema
 
-As if 3.2.0 it is recommended that `datamart.schema` be specified in the connection profile. The value of this property will vary based on the DBMS.
+As if 3.2.0 it is recommended that `datamart.schema` always be specified in the connection profile. Problems can occur if the database server contains tables with the same name in different schemas. The value of `datamart.schema` will vary based on the DBMS.
 
-* For MySQL, the schema should be the name of the database
-* For Oracle, the schema should be the name of the user
-* For Microsoft SQL Server, the schema should be `dbo`
+* For MySQL, `datamart.schema` should be the name of the database
+* For Oracle, `datamart.schema` should be the name of the user
+* For Microsoft SQL Server, `datamart.schema` should be `dbo`
 
 ## Instance
 
-You can specify the ServiceNow instance using an instance name, or a full URL.
+You can specify the ServiceNow instance using an instance name, or a full URL as in this example.
 
     servicenow.instance=https://dev00000.service-now.com
 
