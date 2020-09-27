@@ -29,36 +29,47 @@ The steps to create this structure are as follows.
 
 If you have multiple configurations that share the same set of YAML files, then `yaml` might not be a directory. It might be a symbolic link to a shared directory.
 
-Most of the `bash` scripts require two arguments, the first of which is either the name of a config directory or the path of a config directory. If the config directory is the current directory, then you can use a period. For example:
+Most of the `bash` scripts require two arguments, the first of which is either the name of a config directory or the path of a config directory. If the config directory is the current directory, then you can use a period. For example, if you have a config named "mydev", then
 
-    load-fg . incident_load
+    cd $SNDML_HOME/configs/mydev
+    sndml-fg . incident_load
 
-### <tt>generate-create <var>config</var> _tablename_</tt>
-Print the SQL that would be used to create the SQL table. (The table is not actually created.)
+is the same as 
+
+    sndml-fg mydev incident_load
+
+### <tt>sndml-create <var>config</var> _tablename_</tt>
+Print the SQL that would be used to create the SQL table. Note that the SQL is not actually executed. This is just so that you can see what the SQL would look like.
 ###### Example
 
-    generate-create . incident
+    sndml-create . incident
 
-### <tt>load-fg <var>config</var> <var>yamlfile</var></tt>
-Run the loader in foreground. 
-##### Example
-Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
-
-    load-fg mydev incident_load
-
-### 🚧 <tt>load-bg <var>config</var> <var>yamlfile</var></tt>
-Run the loader in background using `nohup`. Output will be sent to the `log` directory.
-
-##### Example
-Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
-
-    load-bg mydev incident_load
-
-### <tt>load-table <var>config</var> <var>tablename</var></tt>
+### <tt>sndml-table <var>config</var> <var>tablename</var></tt>
 Load a table. This is equivalent to the `-t` command line option.
 #### Example
 
-    load-table mydev incident
+    sndml-table mydev incident
 
-### <tt>sndml-setup</tt>
-Defines functions which are used by the other scripts on this page.
+### <tt>sndml-fg <var>config</var> <var>yamlfile</var></tt>
+Run the loader in the foreground with output sent to the console. 
+##### Example
+Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
+
+    sndml-fg mydev incident_load
+
+### <tt>sndml-bg <var>config</var> <var>yamlfile</var></tt>
+Run the loader with all output redirected to a file in the `log` directory. This command is intended for use in `cron` jobs and other background contexts.
+
+##### Example
+Run the script `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml` as a background process:
+
+    nohup sndml-bg mydev incident_load &
+
+Run the same script from a `cron` job:
+
+    EXPORT SNDML_HOME=$HOME/sndml
+    EXPORT PATH=$PATH:$SNDML_HOME/bin
+    sndml-bg mydev incident_load
+
+### <tt>sndml-cleanup <var>config</var> </tt>
+Delete any log files older than 10 days.
