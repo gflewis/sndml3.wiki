@@ -29,12 +29,18 @@ The steps to create this structure are as follows.
 
 If you have multiple configurations that share the same set of YAML files, then `yaml` might not be a directory. It might be a symbolic link to a shared directory.
 
-Most of the `bash` scripts require two arguments, the first of which is either the name of a config directory or the path of a config directory. If the config directory is the current directory, then you can use a period. For example, if you have a config named "mydev", then
+For the `bash` scripts described below, the first argument is either the name of a config directory or the path of a config directory. If the config directory is the current directory, then you can use a period. For example, the following are equivalent.
+
+#### Directory path
+
+    sndml-fg $SNDML_HOME/configs/mydev incident_load
+
+#### Current directory
 
     cd $SNDML_HOME/configs/mydev
     sndml-fg . incident_load
 
-is the same as 
+#### Directory name
 
     sndml-fg mydev incident_load
 
@@ -52,13 +58,17 @@ Load a table. This is equivalent to the `-t` command line option.
 
 ### <tt>sndml-fg <var>config</var> <var>yamlfile</var></tt>
 Run the loader in the foreground with output sent to the console. 
+The yamlfile is assumed to be in the `yaml` directory, and a `.yaml` extension is automatically added.
 ##### Example
 Load using `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml`
 
     sndml-fg mydev incident_load
 
 ### <tt>sndml-bg <var>config</var> <var>yamlfile</var></tt>
-Run the loader with all output redirected to a file in the `log` directory. This command is intended for use in `cron` jobs and other background contexts.
+Run the loader with all output redirected to a file in the `log` directory. 
+This command is intended for use in `cron` jobs and other background contexts.
+The yamlfile is assumed to be in the `yaml` directory, and a `.yaml` extension is automatically added.
+
 
 ##### Example
 Run the script `$SNDML_HOME/configs/mydev/yaml/incident_load.yaml` as a background process:
