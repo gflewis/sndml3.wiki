@@ -16,13 +16,19 @@ java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
 
 At a minimum, the connection profile must contain the six values shown above, but it may also contain other settings.
 
+## Database Schema
+
+As if 3.2.0 it is recommended that `datamart.schema` be specified in the connection profile. The value of this property will vary based on the DBMS.
+
+* For MySQL, the schema should be the name of the database
+* For Oracle, the schema should be the name of the user
+* For Microsoft SQL Server, the schema should be `dbo`
+
+## Instance
+
 You can specify the ServiceNow instance using an instance name, or a full URL.
 
     servicenow.instance=https://dev00000.service-now.com
-
-If you are using a database that supports schemas (<i>e.g.</i> Oracle or PostgreSQL) then you can also specify a schema.
-
-    datamart.schema=sndm
 
 ## Variable Substitution 
 
