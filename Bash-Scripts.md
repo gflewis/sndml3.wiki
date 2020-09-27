@@ -18,14 +18,14 @@ These scripts assume that the environment variable `$SNDML_HOME` is the name of 
 
 The steps to create this structure are as follows.
 
-1. In your `.profile` or `.bash_profile`, set the variable **$SNDML_HOME** to the directory where you have installed the SDNDL files.
-2. Add `$SNDML_HOME/bin` to your **PATH**.
-3. Add `/configs/` to your `.gitignore` file.
-4. Within **$SNDML_HOME** create a directory named `configs`.
-5. Within `configs` create a directory named `main` or `test` or `mydev` or whatever you want to call your first configuration. We will assume that you called it `mydev`.
-6. Within this directory create a [[Connection Profile]] named `.sndml_profile`.
-7. Create subdirectories named `yaml`, `metrics` and `log`.
-8. Place your YAML files in the `yaml` directory. Each file should have a `.yaml` extension.
+1. In your `.profile` or `.bash_profile`, set the variable **SNDML_HOME** to the directory where you have installed the SNDML files.
+1. Within **$SNDML_HOME** create a directory named `configs`. Add `/configs/` to your `.gitignore` file.
+1. As an alternative, you can create this directory elsewhere and define the variable **SNDML_CONFIGS**. If **SNDML_CONFIGS** is undefined then it is inferred to be **$SNDML_HOME/configs**.
+1. Within the configs directory create a subdirectory named `main` or `test` or `mydev` or whatever you want to call your first configuration. We will assume that you called it `mydev`.
+1. Within this directory create a [[Connection Profile]] named `.sndml_profile`.
+1. Create subdirectories named `yaml`, `metrics` and `log`.
+1. Place your YAML files in the `yaml` directory. Each file should have a `.yaml` extension.
+1. Add `$SNDML_HOME/bin` to your **PATH**.
 
 If you have multiple configurations that share the same set of YAML files, then `yaml` might not be a directory. It might be a symbolic link to a shared directory.
 
