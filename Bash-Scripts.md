@@ -83,3 +83,6 @@ Run the same script from a `cron` job:
 
 ### <tt>sndml-cleanup <var>config</var> </tt>
 Delete any log files older than 10 days.
+
+### <tt>sndml-test</tt>
+Run all JUnit tests. Refer to [[JUnit]] for more information.
