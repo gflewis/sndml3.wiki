@@ -1,5 +1,3 @@
-## 🚧 Under Construction 🚧 
-
 The `bin` directory contains a collection of `bash` scripts for running SNDML. This structure allows for multiple SNDML configurations.
 
 These scripts assume that the environment variable `$SNDML_HOME` is the name of the directory where SNDML has been installed, and that within `$SNDML_HOME` the following structure exists.
