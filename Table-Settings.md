@@ -1,4 +1,5 @@
 * [Action](#action)
+* [Columns](#columns)
 * [Created](#created)
 * [Filter](#filter)
 * [MaxRows](#maxrows)
@@ -23,6 +24,16 @@ Action is set to one of the following values:
 The default action is `update` unless `truncate` is true, in which case the default action is `insert`.
 
 Refer to [[Actions]] for additional information.
+
+### Columns ⚠️ 
+
+Allows specification of a list of columns. Only the specified columns will be loaded. This option has no effect on SQL table creation.
+
+    # Update category and assignment for all records created last week
+    tables: 
+    - {name: incident, created: [-14d, -7d], columns: category assignment_group assigned_to}
+
+⚠️ Use of this feature is experimental.
 
 ### Created
 This is either a single date or a list of two dates as described in [[Dates and Date Ranges]]. It causes a `sys_created_on` filter to be appended to the [Filter](#Filter). All values are GMT. The ending value is exclusive; so, for example, the following example will load all incident records created 2016-01-01 00:00:00 GMT through 2016-12-31 23:59:59 GMT.
