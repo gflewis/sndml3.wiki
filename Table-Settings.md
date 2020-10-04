@@ -25,7 +25,7 @@ The default action is `update` unless `truncate` is true, in which case the defa
 
 Refer to [[Actions]] for additional information.
 
-### Columns ⚠️ 
+### Columns
 
 Allows specification of a list of columns. Only the specified columns will be loaded. This option has no effect on SQL table creation.
 
