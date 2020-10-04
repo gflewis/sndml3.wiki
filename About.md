@@ -4,7 +4,7 @@ This site provides pre-built JAR files for Oracle, Microsoft SQL Server, MySQL a
 
 **sndml3** is a command line application. It is typically run from the Linux or Windows command line. Script files with load instructions are written in [[YAML|YAML Configuration]]. Since the application tends to pull a lot of data from ServiceNow over the internet, it is best to run it from a hosted environment such as AWS. 
 
-**sndml3** supports a number of number of [[load operations|Action]]. The three most common use cases are:
+**sndml3** supports a number of number of [[load operations|Actions]]. The three most common use cases are:
 * Initial loading of tables (`action: insert` which is often combined with `partition: month` for particularly large tables)
 * Incremental loading of records which have been updated or inserted since the last run based on **sys_updated_on** (`action: update, since: last`)
 * Periodic synchronization to account for any differences including record deletions (`action: sync`)
