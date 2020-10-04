@@ -18,7 +18,9 @@ For loading history from large tables refer to [[Partition]].
 
 This action compares the timestamps (`sys_updated_on`) in the source and target tables and based on this comparison it will insert, update, or delete the target record. The target record will be skipped if `sys_updated_on` matches.
 
-This action may be combined with a `created` parameter if you only want to compare records created since a certain date. Use of `since` and `filter` is **not** permitted.
+This action may be combined with a `created` parameter if you only want to compare records created within a date range or since a certain date.
+
+Use of `since` and `filter` is **not** permitted with this action.
 
 For large tables the use of `partition` is recommended.
 
