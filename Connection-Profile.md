@@ -5,6 +5,7 @@ The Connection Profile is a properties file that looks like this:
     servicenow.username=admin
     servicenow.password=secret
     datamart.url=jdbc:mysql://localhost/sndm
+    datamart.schema=sndm
     datamart.username=admin
     datamart.password=secret
 
@@ -14,11 +15,11 @@ The connection profile is specified with the `-p` command line option.
 java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
 </pre>
 
-At a minimum, the connection profile must contain the six values shown above, but it may also contain other settings.
+At a minimum, the connection profile must contain the seven values shown above, but it may also contain other settings.
 
 ## Database Schema
 
-As if 3.2.0 it is recommended that `datamart.schema` always be specified in the connection profile. Problems can occur if the database server contains tables with the same name in different schemas. The value of `datamart.schema` will vary based on the DBMS.
+Prior to 3.2 `datamart.schema` was optional. As of 3.2 it is recommended that `datamart.schema` always be specified in the connection profile. Problems can occur if the database server contains tables with the same name in different schemas. The value of `datamart.schema` will vary based on the DBMS.
 
 * For MySQL, `datamart.schema` should be the name of the database
 * For Oracle, `datamart.schema` should be the name of the user
