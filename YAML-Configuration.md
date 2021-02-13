@@ -14,7 +14,7 @@ tables:
 - source: sys_user_grmember
 </pre>
 
-To specify multiple options for a table, use YAML indentation 
+To specify multiple options for a table, use YAML indentation: 
 
 <pre>
 tables:
@@ -23,14 +23,14 @@ tables:
   truncate: true
 </pre>
 
-or curly brackets.
+or curly brackets:
 
 <pre>
 tables:
 - {source: sys_user_grmember, target: group_member, truncate: true}
 </pre>
 
-JSON can also be used since YAML is a superset of JSON.
+JSON can also be used since YAML is a superset of JSON:
 
 <pre>
 {"tables":[{"source":"sys_user_grmember","target":"group_member","truncate":"true"}]}
