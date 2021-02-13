@@ -6,9 +6,9 @@ The partition may be specified as `quarter`, `month`, `week`, `day` or `hour`. W
 The following will cause the **incident** table to be loaded with all records created in 2016, beginning with those records created in the last week of 2016 and working backwards to the beginning of the year.
 
     tables:
-    - {name: incident, created: [2016-01-01, 2017-01-01], partition: week}
+    - {source: incident, created: [2016-01-01, 2017-01-01], partition: week}
 
 The following will cause the **incident** table to be loaded with all records, beginning with those records created in the current month and working backwards month by month.
 
     tables:
-    - {name: incident, partition: month}
+    - {source: incident, partition: month}
