@@ -33,27 +33,25 @@ Allows specification of a list of columns. The specified columns will be loaded.
 
     # Update category and assignment for all records created last week
     tables: 
-    - {name: incident, created: [-14d, -7d], columns: category assignment_group assigned_to}
+    - {source: incident, created: [-14d, -7d], columns: category assignment_group assigned_to}
 
 ### Created
 This is either a single date or a list of two dates as described in [[Dates and Date Ranges]]. It causes a `sys_created_on` filter to be appended to the [Filter](#Filter). All values are GMT. The ending value is exclusive; so, for example, the following example will load all incident records created 2016-01-01 00:00:00 GMT through 2016-12-31 23:59:59 GMT.
 
     # Load all records created in 2016
     tables: 
-    - {name: incident, created: [2016-01-01, 2017-01-01]} 
+    - {source: incident, created: [2016-01-01, 2017-01-01]} 
 
 ### Filter
 This is an encoded query which will be used to restrict what is loaded. Please refer to https://docs.servicenow.com/search?q=encoded+query+strings.
 
 #### Example
     tables:
-    - name: incident
+    - source: incident
       filter: "category=network"
 
 ### Name
-Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target).
-
-The relationship between **Name**, **Source** and **Target** is a bit confusing, so use this rule of thumb: If the source and target table names are the same, then specify **Name** and omit **Source** and **Target**; but if the source and target table names are different, then specify **Source** and **Target** and omit **Name**.
+Deprecated. Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target). However, it is recommended that you instead specify **Source** or **Target** or both.
 
 ### MaxRows
 
@@ -72,7 +70,7 @@ Records are normally processed in chunks of 200 at a time. If you are loading a 
 #### Example
 
     tables:
-    - {name: sys_user_grmember, action: insert, truncate: true, pagesize: 1000}
+    - {source: sys_user_grmember, action: insert, truncate: true, pagesize: 1000}
 
 ### Partition
 
@@ -81,7 +79,7 @@ The [[Partition]] option is used when loading history from large task based tabl
 #### Example
     # Load all incidents since the beginning of time
     tables:
-    - {name: incident, action: insert, partition: month}
+    - {source: incident, action: insert, partition: month}
 
 ### Since
 Process all records created or updated since the specified date. The value is a date or variable as described in [[Dates and Date Ranges]]. It causes a `sys_updated_on` filter to be appended to the [Filter](#filter).
@@ -89,12 +87,12 @@ Process all records created or updated since the specified date. The value is a 
 #### Example
     # Load all records updated in the last 24 hours
     tables: 
-    - {name: incident, since: start-24h} 
+    - {source: incident, since: start-24h} 
 
 For additional examples refer to [[Dates and Date Ranges]]. For information about incremental loads see [[Metrics]].
 
 ### Source
-Specify the name of the source table in ServiceNow. If not specified this will default to [Name](#name).
+Specify the name of the source table in ServiceNow. If not specified this will default to [Target](#target). You must specify either **Source** or **Target** (or both).
 
 ### SQLAfter
 Specify an SQL statement to be executed after the table is loaded.
@@ -106,7 +104,7 @@ Specify an SQL statement to be executed before the table is loaded.
 
     # Reload all August 2017 Incident records
     tables: 
-    - name: incident
+    - target: incident
       created: [2017-08-01, 2017-09-01]
       sqlbefore: >
         delete from incident 
@@ -114,7 +112,7 @@ Specify an SQL statement to be executed before the table is loaded.
         and sys_created_on < '2017-09-01'
 
 ### Target
-Specify the name of the SQL table to be loaded. If not specified, this will default to [Source](#source) or [Name](#name).
+Specify the name of the SQL table to be loaded. If not specified, this will default to [Source](#source). You must specify either **Source** or **Target** (or both).
 
 #### Example
     # Load 2016 records into incident_2016
@@ -128,4 +126,4 @@ If "true", causes the target table to be truncated prior to loading. The default
 
 #### Example
     tables:
-    - {name: sys_user_grmember, truncate: true} 
+    - {source: sys_user_grmember, truncate: true} 
