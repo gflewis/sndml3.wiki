@@ -27,7 +27,7 @@ Refer to [[Actions]] for additional information.
 
 ### Columns
 
-⚠️ This feature is experimental.
+:warning:  This feature is experimental.
 
 Allows specification of a list of columns. The specified columns will be loaded. `sys_created_on` and `sys_updated_on` are always loaded, regardless of whether or not they are included in the list. This option has no effect on SQL table creation.
 
@@ -51,7 +51,7 @@ This is an encoded query which will be used to restrict what is loaded. Please r
       filter: "category=network"
 
 ### Name
-Deprecated. Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target). However, it is recommended that you instead specify **Source** or **Target** or both.
+:warning: Deprecated as of version 4.2. Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target). However, it is recommended that you instead specify **Source** or **Target** or both.
 
 ### MaxRows
 
