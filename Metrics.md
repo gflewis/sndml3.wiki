@@ -19,13 +19,13 @@ For additional information see [[Dates and Date Ranges]].
 
     metrics: incident.metrics
     tables: 
-    - {name: incident, truncate: true, partition: month}
+    - {source: incident, truncate: true, partition: month}
 
 ### incident_update.yaml
 
     metrics: incident.metrics
     tables:
-    - {name: incident, since: last}
+    - {source: incident, since: last}
 
 ## Created since last run
 Some system tables do not have a `sys_updated_on` field because the records are never updated after their initial creation. For these tables you can use `created: last` to load records inserted since the last run.
@@ -39,7 +39,7 @@ The following example will delete, insert or update any records in `change_reque
     
     metrics: change_request.metrics
     tables:
-    - {name: change_request, action: prune, since: last}
-    - {name: change_task,    action: prune, since: last}
-    - {name: change_request, action: update, since: last}
-    - {name: change_task,    action: update, since: last}
+    - {source: change_request, action: prune, since: last}
+    - {source: change_task,    action: prune, since: last}
+    - {source: change_request, action: update, since: last}
+    - {source: change_task,    action: update, since: last}
