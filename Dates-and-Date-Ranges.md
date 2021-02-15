@@ -90,12 +90,12 @@ Load all sys_email and sys_email_log records created since the last load
 
     metrics: email_update.metrics
     - {source: sys_email, created: last}
-    - {name: sys_email_log, created: last}
+    - {source: sys_email_log, created: last}
 
 Load all incidents created in January or February 2017
 
     tables:
-    - {name: incident, created: [2017-01-01, 2017-03-01]}
+    - {source: incident, created: [2017-01-01, 2017-03-01]}
 
 Load all incidents created in January or February 2017 EST (UTC-5)
 
