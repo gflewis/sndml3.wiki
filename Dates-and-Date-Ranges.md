@@ -84,7 +84,7 @@ Load all incidents created or updated since the last incident load
 
     metrics: incident.metrics
     tables:
-    - {name: incident, since: last}
+    - {source: incident, since: last}
 
 Load all sys_email and sys_email_log records created since the last load
 
