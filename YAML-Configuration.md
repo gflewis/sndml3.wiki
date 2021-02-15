@@ -14,7 +14,7 @@ tables:
 - source: sys_user_grmember
 </pre>
 
-To specify multiple options for a table, use YAML indentation: 
+To specify multiple options for a table, use YAML syntax for an array of objects: 
 
 <pre>
 tables:
