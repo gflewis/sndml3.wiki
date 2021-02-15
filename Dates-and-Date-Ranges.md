@@ -73,12 +73,12 @@ Here are some examples of using relative dates and date ranges.
 Load all incidents updated since 1:00 AM EST (6:00 AM UTC)
 
     table:
-    - {name: incident, since: today+6h}
+    - {source: incident, since: today+6h}
 
 Load all incidents created or updated in the last 36 hours
 
     tables:
-    - {name: incident, since: -36h}
+    - {source: incident, since: -36h}
 
 Load all incidents created or updated since the last incident load
 
@@ -89,7 +89,7 @@ Load all incidents created or updated since the last incident load
 Load all sys_email and sys_email_log records created since the last load
 
     metrics: email_update.metrics
-    - {name: sys_email, created: last}
+    - {source: sys_email, created: last}
     - {name: sys_email_log, created: last}
 
 Load all incidents created in January or February 2017
@@ -100,5 +100,5 @@ Load all incidents created in January or February 2017
 Load all incidents created in January or February 2017 EST (UTC-5)
 
     tables:
-    - {name: incident, created: ["2017-01-01 05:00:00", "2017-03-01 05:00:00"]}
+    - {source: incident, created: ["2017-01-01 05:00:00", "2017-03-01 05:00:00"]}
  
