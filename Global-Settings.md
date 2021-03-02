@@ -1,18 +1,11 @@
 ## Introduction
-As of version 3.1.2, the only supported [[YAML file|YAML Configuration]] global settings are `metrics` and `threads`. Other settings must be specified in the [[Connection Profile]].
+As of version 4.2, the only supported [[YAML file|YAML Configuration]] global setting is `metrics`. Support has been removed for global threads in the YAML configuration, which allowed multiple tables to be loaded concurrently. If you are using YAML and have a requirement to load multiple tables concurrently, simply run multiple loader processes.
+
+Please see [[Connection Profile]] for other global settings.
 
 ## Metrics
 Specification of a metrics file. For additional information refer to [[Metrics]].
 
 #### Example
     metrics: /sndml/profile/user.metrics
-
-## Threads
-Causes tables to be loaded in parallel (in separate threads). This parameter has no effect unless it is greater than 1.
-
-#### Example
-
-    # Load three tables at the same time
-    threads: 3
-    tables: [problem, incident, change_request] 
 
