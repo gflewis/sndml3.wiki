@@ -1,6 +1,6 @@
 ## Action: Update
 
-This is the default action (unless `truncate: true` is specified). It is effectively an Update/Insert. The loader will first try to update the target table based on the primary key (`sys_id`). If the update is unsuccessful because the target record is missing then an insert will be performed.
+This is the default action (unless `truncate: true` is specified). It is effectively an "Upsert" (_i.e._ Update/Insert). The loader will first try to update the target table based on the primary key (`sys_id`). If the update is unsuccessful because the target record is missing then an insert will be performed.
 
 This action may be combined with `created`, `since`, `filter` or `partition`. 
 
