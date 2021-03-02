@@ -4,17 +4,17 @@ The YAML configuration file name is specified with a `-y` option on the command 
 java -jar <i>jarfile</i> -p dev.profile -y users.yaml
 </pre>
 
-The file contains [[Global Settings]], followed by a list of tables to be loaded. For example
+The YAML contains an optional metrics file name, followed by a list of tables to be loaded. The metrics file (if specified) will be written when the load completes, and will contain start and end times and number of records processed.
 
 <pre>
 metrics: user.metrics
 tables:
 - source: sys_user
 - source: sys_user_group
-- source: sys_user_grmember
+- {source: sys_user_grmember, truncate: true}
 </pre>
 
-To specify multiple options for a table, use YAML syntax for an array of objects: 
+If you have multiple options for a table, then you must either indent according to YAML syntax:
 
 <pre>
 tables:
@@ -23,7 +23,7 @@ tables:
   truncate: true
 </pre>
 
-or curly brackets:
+or use curly brackets:
 
 <pre>
 tables:
