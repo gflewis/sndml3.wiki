@@ -51,7 +51,7 @@ This is an encoded query which will be used to restrict what is loaded. Please r
       filter: "category=network"
 
 ### Name
-:warning: Deprecated as of version 4.2. Specify the name for this load. This value will also be used as the default for [Source](#source) and [Target](#target). However, it is recommended that you instead specify **Source** or **Target** or both.
+This value is used to prefix the name of properties in the [[Metrics]] file. If not specified this will default to [Target](#target).
 
 ### MaxRows
 
