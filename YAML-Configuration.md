@@ -4,7 +4,7 @@ The YAML configuration file name is specified with a `-y` option on the command 
 java -jar <i>jarfile</i> -p dev.profile -y users.yaml
 </pre>
 
-The YAML contains an optional metrics file name, followed by a list of tables to be loaded. The metrics file (if specified) will be written when the load completes, and will contain start and end times and number of records processed.
+The YAML contains an optional [[Metrics]] file name, followed by a list of tables to be loaded. The metrics file (if specified) will be written when the load completes, and will contain start and end times and number of records processed.
 
 <pre>
 metrics: user.metrics
