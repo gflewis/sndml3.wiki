@@ -9,9 +9,9 @@ As of version 3.1.2 you can use the `loader.metrics_folder` property in the [[Co
 
 ## Incremental Updates
 
-Consider the following two configuration files. `incident_load.yaml` reads and loads all records from the incident table. When it completes, metrics will be written to the file `incident.metrics`.
+Consider the following two YAML files. The first file, **incident_load.yaml**, reads and loads all records from the incident table. When it completes, metrics will be written to the file **incident.metrics**.
 
-`incident_update.yaml` reads and loads only those incident records which have been created or updated since the prior load started. The keyword `last` is a reference to the prior start time (_i.e._ `last.start`) from the metrics file. When it completes, the metrics file will be overwritten with fresh metrics including a new start time. Thus, this second job can be run repeatedly, and with each run it will perform an incremental load.
+The second file, **incident_update.yaml** reads and loads only those incident records which have been created or updated since the prior load started. The keyword `last` is a reference to the prior start time, _i.e._ the value of the property `start` from the metrics file. When the second load completes, the metrics file will be overwritten with fresh metrics including a new start time. Thus, this second job can be run repeatedly, and with each run it will perform an incremental load.
 
 For additional information see [[Dates and Date Ranges]].
 
