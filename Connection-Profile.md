@@ -43,7 +43,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
 
 ## Advanced Settings
-| Property Name | Since | Description |
+| Property Name | Added | Description |
 | ------------- | ----- | ----------- |
 | `datamart.dialect` | 3.0 | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
 | `datamart.templates` | 3.0 | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
