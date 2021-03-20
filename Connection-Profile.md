@@ -43,14 +43,12 @@ If the entire property value is enclosed in backticks, then it will be passed to
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
 
 ## Advanced Settings
-| Property Name | Description |
-| ------------- | ----------- |
-| `datamart.dialect` | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
-| `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
-| `loader.metrics_folder`🔸 | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
-| `loader.warn_on_truncate` | Causes a warning will be written to the log whenever a field is truncated when written to the database. Default is **true**. |
-| `servicenow.domain` 🔹 | For use in domain separated instances. This can be a single **sys_id** or a comma separated list of domains. Refer to [[Domain Separation]]. |
-| `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
-| `servicenow.verify_timezone`🔸 | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
-
-🔸 new in 3.1.2 <br/> 🔹 new in 3.2.0
+| Property Name | Since | Description |
+| ------------- | ----- | ----------- |
+| `datamart.dialect` | 3.0 | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
+| `datamart.templates` | 3.0 | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
+| `loader.metrics_folder` | 3.1.2 | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
+| `loader.warn_on_truncate` | 3.0 | Causes a warning will be written to the log whenever a field is truncated when written to the database. Default is **true**. |
+| `servicenow.domain` | 3.2 | For use in domain separated instances. This can be a single **sys_id** or a comma separated list of domains. Refer to [[Domain Separation]]. |
+| `servicenow.verify_session` | 3.0 | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
+| `servicenow.verify_timezone` | 3.1.2 | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
