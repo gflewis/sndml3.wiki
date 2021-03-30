@@ -20,11 +20,29 @@ This action compares the timestamps (`sys_updated_on`) in the source and target 
 
 This action may be combined with a `created` parameter if you only want to compare records created within a date range or since a certain date.
 
-Use of `since` and `filter` is **not** permitted with this action.
+Since 3.4.0 the use of `filter` is permitted. Records which do not match the filter will be deleted.
 
 For large tables the use of `partition` is recommended.
 
 **Warning:** `action: sync` does **NOT** do a full record compare.
+
+## Action: Create
+
+This action creates an empty table if one does not already exist. Available since 3.4.0. If `drop: true` is specified then any existing table will first be dropped.
+
+    tables:
+    - action: create
+      source: incident
+      target: incident_temp
+      drop: true
+
+## Action: Execute
+
+This action executes an arbitrary SQL statement. It is typically used to call a stored procedure. Available since 3.4.0.
+
+    tables:
+    - action: execute
+      sql: call my_stored_proc()
 
 ## Action: Prune
 
@@ -32,7 +50,7 @@ This action deletes records in the target table if those records have been delet
 
 This action is typically combined with the `since` parameter, in which case the query will filter on `sys_audit_delete.sys_created_on`.
 
-    tables
+    tables:
     - {source: change_task, action: prune, since: last}
 
-Note that the Prune action is dependent on the audit records, so Prune cannot be used for a table which is not audited. In addition, Prune cannot be used for a table such as `task` which has been subclassed, because the table name in the audit record will be the subclass name (_e.g._ `change_task`).
+This action is deprecated since 3.4.0. It is recommended to use `action: sync` to delete records. **Prune** is problematic because it requires access to **sys_audit_delete**, and because some tables are not audited.
