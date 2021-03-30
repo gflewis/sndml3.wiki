@@ -111,10 +111,10 @@ Only applicable for `action: execute`. Specifies the SQL statement to be execute
       created: [2017-08-01, 2017-09-01]
 
 ### SQLAfter
-Specify an SQL statement to be executed after the table is loaded. Deprecated since 3.4.0 (Use `action: execute` instead.)
+Specify an SQL statement to be executed after the table is loaded. Deprecated since 3.4.0. (Use `action: execute` instead.)
 
 ### SQLBefore
-Specify an SQL statement to be executed before the table is loaded. Deprecated since 3.4.0 (Use `action: execute` instead.)
+Specify an SQL statement to be executed before the table is loaded. Deprecated since 3.4.0. (Use `action: execute` instead.)
 
 ### Target
 Specify the name of the SQL table to be loaded. If not specified, this will default to [Source](#source). You must specify either **Source** or **Target** (or both).
