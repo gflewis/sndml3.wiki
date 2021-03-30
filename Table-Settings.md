@@ -9,7 +9,7 @@
 * [Partition](#partition)
 * [Since](#since)
 * [Source](#source)
-* [SQL] (#sql)
+* [SQL](#sql)
 * [SQLAfter](#sqlafter)
 * [SQLBefore](#sqlbefore)
 * [Target](#target)
