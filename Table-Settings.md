@@ -10,8 +10,6 @@
 * [Since](#since)
 * [Source](#source)
 * [SQL](#sql)
-* [SQLAfter](#sqlafter)
-* [SQLBefore](#sqlbefore)
 * [Target](#target)
 * [Truncate](#truncate)
 
