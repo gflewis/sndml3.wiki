@@ -9,6 +9,7 @@
 * [Partition](#partition)
 * [Since](#since)
 * [Source](#source)
+* [SQL] (#sql)
 * [SQLAfter](#sqlafter)
 * [SQLBefore](#sqlbefore)
 * [Target](#target)
@@ -94,22 +95,26 @@ For additional examples refer to [[Dates and Date Ranges]]. For information abou
 ### Source
 Specify the name of the source table in ServiceNow. If not specified this will default to [Target](#target). You must specify either **Source** or **Target** (or both).
 
-### SQLAfter
-Specify an SQL statement to be executed after the table is loaded.
-
-### SQLBefore
-Specify an SQL statement to be executed before the table is loaded.
+### SQL
+Only applicable for `action: execute`. Specifies the SQL statement to be executed.
 
 #### Example
 
     # Reload all August 2017 Incident records
     tables: 
-    - target: incident
-      created: [2017-08-01, 2017-09-01]
-      sqlbefore: >
+    - action: execute
+      sql: >
         delete from incident 
         where sys_created_on >= '2017-08-01'
         and sys_created_on < '2017-09-01'
+    - target: incident
+      created: [2017-08-01, 2017-09-01]
+
+### SQLAfter
+Specify an SQL statement to be executed after the table is loaded. Deprecated since 3.4.0 (Use `action: execute` instead.)
+
+### SQLBefore
+Specify an SQL statement to be executed before the table is loaded. Deprecated since 3.4.0 (Use `action: execute` instead.)
 
 ### Target
 Specify the name of the SQL table to be loaded. If not specified, this will default to [Source](#source). You must specify either **Source** or **Target** (or both).
