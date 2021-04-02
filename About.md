@@ -8,7 +8,7 @@ Beginning with version 3.4, SNDML can run in four modes
 * `--scan` - Connect to ServiceNow and check the DataPump application for any jobs in "Ready" state. If jobs are found then process them and terminate.
 * `--daemon` - Same a "scan" except that the program runs in an endless loop periodically polling the DataPump application for jobs ready to run.
 
-SNDML supports several different load operations. For details refer to [[Actions]].
+SNDML supports several different load operations. For details refer to [[Actions]]. The different actions are not available for simple table load. If the mode is `--table` then `action: update` is implied.
 
 This program is freely distributed software. You are welcome to redistribute and/or modify it. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, explicit or implied. 
 
