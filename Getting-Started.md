@@ -45,7 +45,7 @@ The `-t` command line option is fine for testing connectivity or loading small t
 | ------ | ------------- | ----------- |
 | &#8209;p&nbsp;<i>or</i>&nbsp;&#8209;&#8209;profile | Java Properties file  | Connection parameters for database and ServiceNow instance. See [[Connection Profile]]. |
 | &#8209;t&nbsp;<i>or</i>&nbsp;&#8209;&#8209;table | Table name | Load a single table. |
-| &#8209;y&nbsp;<i>or</i>&nbsp;&#8209;&#8209;config | YAML configuration file | List of tables to be synchronized and other configuration instructions. See [[YAML Configuration]]. |
+| &#8209;y&nbsp;<i>or</i>&nbsp;&#8209;&#8209;yaml | YAML configuration file | List of tables to be synchronized and other configuration instructions. See [[YAML Configuration]]. |
 
 
 ## Next
