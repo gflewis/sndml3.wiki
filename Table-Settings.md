@@ -28,9 +28,9 @@ Refer to [[Actions]] for additional information.
 
 ### Columns
 
-:warning:  This feature is experimental.
+Allows specification of a list of columns to be loaded. Beginning in 3.4.0 this option will also affect target table creation. However, SNDML will **not** alter an existing target table.
 
-Allows specification of a list of columns. The specified columns will be loaded. `sys_created_on` and `sys_updated_on` are always loaded, regardless of whether or not they are included in the list. This option has no effect on SQL table creation.
+You can specify either a comma delimited list or a space delimited list of names. The fields `sys_id`, `sys_created_on` and `sys_updated_on` are always included, regardless of whether or not they are explicitly included in the list.
 
     # Update category and assignment for all records created last week
     tables: 
