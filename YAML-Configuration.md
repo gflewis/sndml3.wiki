@@ -14,7 +14,7 @@ tables:
 - {source: sys_user_grmember, truncate: true}
 </pre>
 
-If you have multiple options for a table, then you must indent according to YAML conventions:
+To specify multiple [[Options]] for a table, you must indent according to YAML conventions:
 
 <pre>
 tables:
