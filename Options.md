@@ -136,8 +136,7 @@ Experimental. Available since 3.4.1. Only applicable if [Partition](#partition) 
 
 #### Example
     tables:
-    - {source: incident, target: incident, action: insert, truncate: true, partition: month, threads: 3}
-
+    - {target: incident, truncate: true, partition: month, threads: 3}
 
 ### Truncate
 If "true", causes the target table to be truncated prior to loading. The default value is "false".
