@@ -20,7 +20,7 @@ Action is set to one of the following values:
 * [[sync|Actions#Sync]] - Compare the values for `sys_updated_on` and insert, update, delete or skip target records as appropriate.
 * [[create|Actions#Create]] - Create an empty table. (Available since 3.4.0.)
 * [[execute|Actions#Execute]] - Execute an arbitrary SQL statement. (Available since 3.4.0.)
-* [[prune|Actions#Action:-Prune]] - Scan `sys_audit_delete` and delete from the target any records which have been deleted in the source. (Deprecated since 3.4.0.)
+* [[prune|Actions#Prune]] - Scan `sys_audit_delete` and delete from the target any records which have been deleted in the source. (Deprecated since 3.4.0.)
 
 The default action is `update` unless `truncate` is true, in which case the default action is `insert`.
 
