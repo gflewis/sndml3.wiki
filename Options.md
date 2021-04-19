@@ -11,6 +11,7 @@
 * [Source](#source)
 * [SQL](#sql)
 * [Target](#target)
+* [Threads](#threads)
 * [Truncate](#truncate)
 
 ### Action
@@ -28,9 +29,9 @@ Refer to [[Actions]] for additional information.
 
 ### Columns
 
-Allows specification of a list of columns to be loaded. Beginning in 3.4.0 this option will also affect target table creation. However, SNDML will **not** alter an existing target table.
+Allows specification of a list of columns to be loaded. A restricted list of columns can significantly improve performance when loading large tables. Beginning in 3.4.0 this option will also affect target table creation. However, SNDML will **not** alter an existing target table.
 
-You can specify either a comma delimited list or a space delimited list of names. The fields `sys_id`, `sys_created_on` and `sys_updated_on` are always included, regardless of whether or not they are explicitly included in the list.
+You can specify either a comma delimited list or a space delimited list of names. (A space delimited list may be more convenient for YAML because it does not require you to put the argument in quotes.) The fields `sys_id`, `sys_created_on` and `sys_updated_on` are always included, regardless of whether or not they are explicitly included in the list.
 
     # Update category and assignment for all records created last week
     tables: 
@@ -115,10 +116,10 @@ Only applicable for `action: execute`. Specifies the SQL statement to be execute
       created: [2017-08-01, 2017-09-01]
 
 ### SQLAfter
-Specify an SQL statement to be executed after the table is loaded. Deprecated since 3.4.0. (Use `action: execute` instead.)
+Deprecated since 3.4.0 (Use `action: execute` instead). Specify an SQL statement to be executed after the table is loaded. 
 
 ### SQLBefore
-Specify an SQL statement to be executed before the table is loaded. Deprecated since 3.4.0. (Use `action: execute` instead.)
+Deprecated since 3.4.0 (Use `action: execute` instead). Specify an SQL statement to be executed before the table is loaded. 
 
 ### Target
 Specify the name of the SQL table to be loaded. If not specified, this will default to [Source](#source). You must specify either **Source** or **Target** (or both).
@@ -129,6 +130,9 @@ Specify the name of the SQL table to be loaded. If not specified, this will defa
     - source: incident
       target: incident_2016
       created: [2016-01-01, 2017-01-01]
+
+### Threads
+Experimental. Available since 3.4.1. Only applicable if [Partition](#partition) is specified. Causes each partition to be loaded in a separate thread and to use a separate ServiceNow session. This is the maximum number of threads that can run concurrently. Can improve performance when loading large tables. Use with caution.
 
 ### Truncate
 If "true", causes the target table to be truncated prior to loading. The default value is "false".
