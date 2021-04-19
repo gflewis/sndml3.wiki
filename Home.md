@@ -8,13 +8,13 @@ The ServiceNow Data Mart Loader is a Java command-line application which uses th
 #### Reference
 * [[Connection Profile]]
 * [[Options]]
+* [[Actions]] - Update, Insert, Sync, _etc._
 * [[Dates and Date Ranges]]
 * [[Time Zone]]
 * [[Templates]]
 * [[Bash Scripts]]
 * [[JUnit]]
 #### Use Cases
-* [[Actions]] - Update, Insert, Sync, Prune
 * [[Partition]] - Loading historical data from large tables
 * [[Metrics]] - Incremental loads since the last run
 * [[Non-admin]] - Using a ServiceNow account that does not have admin role
