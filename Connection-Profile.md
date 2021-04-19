@@ -55,7 +55,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `servicenow.instance` | 3.0 | Required. You can specify the ServiceNow instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
 | `servicenow.pagesize` | 3.4.0 | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
 | `servicenow.password` | 3.0 | Required. |
-| `servicenow.scope` | 3.4.1 | Name of the ServiceNow application scope. Only applicable for `--scan` or `--daemon`. |
+| `servicenow.scope` | 3.4.1 | Name of the ServiceNow application scope. Only applicable for <tt>&#8209;&#8209;scan</tt> or <tt>&#8209;&#8209;daemon</tt>. |
 | `servicenow.username` | 3.0 | Required. |
 | `servicenow.verify_session` | 3.0 | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
 | `servicenow.verify_timezone` | 3.1.2 | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
