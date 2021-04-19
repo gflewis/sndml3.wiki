@@ -7,8 +7,7 @@ The ServiceNow Data Mart Loader is a Java command-line application which uses th
 * [[YAML Configuration]]
 #### Reference
 * [[Connection Profile]]
-* [[Global Settings]]
-* [[Table Settings]]
+* [[Options]]
 * [[Dates and Date Ranges]]
 * [[Time Zone]]
 * [[Templates]]
