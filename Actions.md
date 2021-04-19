@@ -59,6 +59,7 @@ This action is deprecated since 3.4.0. It is recommended to use `action: sync` t
 
 This action drops a target table. It is intended for use in test scripts and benchmarks. It is not generally used in production.
 
+    metrics: incident_load.metrics
     tables:
     - {name: droptable, action: droptable, target: incident}
     - {name: loadtable, action: insert, target: incident, source: incident, action: insert, truncate: false}
