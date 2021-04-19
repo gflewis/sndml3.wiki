@@ -134,6 +134,11 @@ Specify the name of the SQL table to be loaded. If not specified, this will defa
 ### Threads
 Experimental. Available since 3.4.1. Only applicable if [Partition](#partition) is specified. Causes each partition to be loaded in a separate thread and to use a separate ServiceNow session. This is the maximum number of threads that can run concurrently. Can improve performance when loading large tables. Use with caution.
 
+#### Example
+    tables:
+    - {source: incident, target: incident, action: insert, truncate: true, partition: month, threads: 3}
+
+
 ### Truncate
 If "true", causes the target table to be truncated prior to loading. The default value is "false".
 
