@@ -1,4 +1,4 @@
-## Action: Update
+## Update
 
 This is the default action (unless `truncate: true` is specified). It is effectively an "Upsert" (_i.e._ Update/Insert). The loader will first try to update the target table based on the primary key (`sys_id`). If the update is unsuccessful because the target record is missing then an insert will be performed.
 
@@ -6,7 +6,7 @@ This action may be combined with `created`, `since`, `filter` or `partition`.
 
 For incremental loads since the last run refer to [[Metrics]]. 
 
-## Action: Insert
+## Insert
 
 This is the default action if `truncate: true` is specified. The loader will insert the record into the target table. If a primary key violation occurs then the record will be skipped.
 
@@ -26,7 +26,7 @@ For large tables the use of `partition` is recommended.
 
 **Warning:** `action: sync` does **NOT** do a full record compare.
 
-## Action: Create
+## Create
 
 This action creates an empty table if one does not already exist. Available since 3.4.0. If `drop: true` is specified then any existing table will first be dropped.
 
@@ -36,10 +36,11 @@ This action creates an empty table if one does not already exist. Available sinc
       target: incident_temp
       drop: true
 
-## Action: Execute
+## Execute
 
 This action executes an arbitrary SQL statement. It is typically used to call a stored procedure. Available since 3.4.0.
 
+#### Example
     tables:
     - action: execute
       sql: call my_stored_proc()
