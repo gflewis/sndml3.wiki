@@ -25,12 +25,6 @@ Prior to 3.2 `datamart.schema` was optional. As of 3.2 it is recommended that `d
 * For Oracle, `datamart.schema` should be the name of the user
 * For Microsoft SQL Server, `datamart.schema` should be `dbo`
 
-## Instance
-
-You can specify the ServiceNow instance using an instance name, or a full URL as in this example.
-
-    servicenow.instance=https://dev00000.service-now.com
-
 ## Variable Substitution 
 
 As of 3.1.2 the loader will interpolate environment variables using the notation `${varname}`. For example, if the environment variable `SNDML_CONFIG` has been defined, then you can do something like this:
@@ -42,7 +36,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
     servicenow.password=`/usr/local/bin/lpass show --password my.servicenow.password`
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
 
-## Advanced Settings
+## Reference
 | Property Name | Added | Description |
 | ------------- | ----- | ----------- |
 | `datamart.dialect` | 3.0 | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
@@ -54,6 +48,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `loader.metrics_folder` | 3.1.2 | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
 | `loader.warn_on_truncate` | 3.0 | Causes a warning will be written to the log whenever a field is truncated when written to the database. Default is **true**. |
 | `servicenow.domain` | 3.2 | For use in domain separated instances. This can be a single **sys_id** or a comma separated list of domains. Refer to [[Domain Separation]]. |
+| `servicenow.instance` | 3.0 | You can specify the ServiceNow instance name (_e.g._ `dev12345`) or a full URL (_e.g._ `https://dev12345.service-now.com`) |
 | `servicenow.pagesize` | 3.4.0 | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
 | `servicenow.scope` | 3.4.1 | Name of the ServiceNow application scope. Only applicable for `--scan` or `--daemon`. |
 | `servicenow.verify_session` | 3.0 | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
