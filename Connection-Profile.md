@@ -37,7 +37,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
     datamart.password=`/usr/local/bin/lpass show --password my.database.password`
 
 ## Reference
-| Property Name | Added | Notes and/or Description |
+| Property Name | Added | Notes / Description |
 | ------------- | ----- | ----------- |
 | `datamart.dialect` | 3.0 | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
 | `datamart.password` | 3.0 | Required. |
