@@ -45,9 +45,9 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `datamart.templates` | 3.0 | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
 | `datamart.url` | 3.0 | Required. JDBC URL for the target database. Refer to the documentation for your selected JDBC driver. |
 | `datamart.username` | 3.0 | Required. User name for the target database. |
-| `daemon.agent` | 3.4.0 | Name of the Agent record in the ServiceNow DataPump App. Only applicable for `--scan` or `--daemon`. |
+| `daemon.agent` | 3.4.0 | Name of the Agent record in the ServiceNow DataPump App. Only applicable for <tt>&#8209;&#8209;scan</tt> or <tt>&#8209;&#8209;daemon</tt>. |
 | `daemon.continue` | 3.4.0 | Controls whether or not the daemon will continue running after encountering an IO error in communication with ServiceNow or the database. If “true” then it writes an error to the log and goes back to sleep. If “false” then it will immediately abort. |
-| `daemon.interval` | 3.4.0 | Number of seconds. Controls the daemon polling interval. Only applicable for `--daemon`. ||
+| `daemon.interval` | 3.4.0 | Number of seconds. Controls the daemon polling interval. Only applicable for <tt>&#8209;&#8209;daemon</tt>. ||
 | `daemon.threads` | 3.4.0 | Maximum number of jobs that the daemon can process concurrently. Additional jobs will wait until a thread becomes available. |
 | `loader.metrics_folder` | 3.1.2 | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
 | `loader.warn_on_truncate` | 3.0 | Causes a warning will be written to the log whenever a field is truncated when written to the database. Default is **true**. |
