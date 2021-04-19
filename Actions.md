@@ -40,12 +40,11 @@ This action creates an empty table if one does not already exist. Available sinc
 
 This action executes an arbitrary SQL statement. It is typically used to call a stored procedure. Available since 3.4.0.
 
-#### Example
     tables:
     - action: execute
       sql: call my_stored_proc()
 
-## Action: Prune
+## Prune
 
 This action deletes records in the target table if those records have been deleted in the source table. The list of deleted records is determined by reading `sys_audit_delete`.
 
@@ -55,3 +54,11 @@ This action is typically combined with the `since` parameter, in which case the 
     - {source: change_task, action: prune, since: last}
 
 This action is deprecated since 3.4.0. It is recommended to use `action: sync` to delete records. **Prune** is problematic because it requires access to **sys_audit_delete**, and because some tables are not audited.
+
+## DropTable
+
+This action drops a target table. It is intended for use in test scripts and benchmarks. It is not generally used in production.
+
+    tables:
+    - {name: droptable, action: droptable, target: incident}
+    - {name: loadtable, action: insert, target: incident, source: incident, action: insert, truncate: false}
