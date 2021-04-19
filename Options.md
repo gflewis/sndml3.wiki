@@ -102,12 +102,16 @@ Only applicable for `action: execute`. Specifies the SQL statement to be execute
 
     # Reload all August 2017 Incident records
     tables: 
-    - action: execute
+    - name: delete_incidents
+      action: execute
       sql: >
-        delete from incident 
-        where sys_created_on >= '2017-08-01'
-        and sys_created_on < '2017-09-01'
-    - target: incident
+          delete from incident 
+          where sys_created_on >= '2017-08-01'
+          and sys_created_on < '2017-09-01'
+    - name: load_incidents
+      action: insert
+      source: incident
+      target: incident
       created: [2017-08-01, 2017-09-01]
 
 ### SQLAfter
