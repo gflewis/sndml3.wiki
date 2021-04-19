@@ -48,7 +48,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `loader.metrics_folder` | 3.1.2 | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
 | `loader.warn_on_truncate` | 3.0 | Causes a warning will be written to the log whenever a field is truncated when written to the database. Default is **true**. |
 | `servicenow.domain` | 3.2 | For use in domain separated instances. This can be a single **sys_id** or a comma separated list of domains. Refer to [[Domain Separation]]. |
-| `servicenow.instance` | 3.0 | You can specify the ServiceNow instance name (_e.g._ `dev12345`) or a full URL (_e.g._ `https://dev12345.service-now.com`) |
+| `servicenow.instance` | 3.0 | You can specify the ServiceNow instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
 | `servicenow.pagesize` | 3.4.0 | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
 | `servicenow.scope` | 3.4.1 | Name of the ServiceNow application scope. Only applicable for `--scan` or `--daemon`. |
 | `servicenow.verify_session` | 3.0 | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
