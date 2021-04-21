@@ -14,7 +14,7 @@ This action may be combined with `created`, `since`, `filter` or `partition`.
 
 For loading history from large tables refer to [[Partition]].
 
-## Action: Sync
+## Sync
 
 This action compares the timestamps (`sys_updated_on`) in the source and target tables and based on this comparison it will insert, update, or delete the target record. The target record will be skipped if `sys_updated_on` matches.
 
