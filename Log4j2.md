@@ -11,7 +11,7 @@ If you are using a Log4j Pattern Layout, then the following MDC variables are av
 | Name | Description |
 |------|-------------|
 | `%X{table}` | Name of the ServiceNow table being accessed (`source`) |
-| `%X{context}` | Name of the table loader (`name`) or the target table (`target`) |
+| `%X{job}` | Name of the table loader (`name`) or the target table (`target`). For `--daemon` or `--scan` this will be the job run number. |
 | `%X{uri}` | URI of the REST, SOAP or JSONv2 API |
 | `%X{method}` | Name of the HTTP method (_e.g._ GET, PUT, POST) or the SOAP method (_e.g._ getKeys, getRecords, update) |
 
