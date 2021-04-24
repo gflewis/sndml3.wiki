@@ -20,6 +20,16 @@ When SNDML starts processing, it compares the list of fields in the source table
 
 Use `ALTER TABLE` to drop the columns.
 
+### How do I get display values for reference fields?
+
+You will need to load the reference table and use a join to include the display value in your SQL query.
+
+The recommended architecture is to use two separate database schemas:
+* A schema with the raw data from ServiceNow
+* A schema with database views for end user reporting
+
+The reporting schema should handle any necessary joins, and only include appropriate rows and columns.
+
 ### Why are records with empty sys_created_on not loaded?
 
 The default `created` range is `[void, start]`, which causes the loader to **not** load records inserted after the loader starts running. However, the resulting encoded query also causes records to not be loaded at all if `sys_created_on` is empty. The solution is to use `[void, void]` to override the default `created` range and a `filter` to specify the records that need to be loaded.
