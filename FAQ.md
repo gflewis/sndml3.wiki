@@ -18,7 +18,7 @@ The reporting schema should handle any necessary joins, and only include appropr
 
 ### What happens if a new field is added to the ServiceNow source table?
 
-SNDML will **not** add columns to an existing database table. However, you can use `ALTER TABLE` to add columns to  a database table.
+SNDML will **not** add columns to an existing database table. However, you can use `ALTER TABLE` to manually add columns to  a database table.
 
 When SNDML starts processing, it compares the list of fields in the source table with the list of columns in the target table. It loads those columns where the field names match. If you have altered your database table by adding or dropping columns, then it will affect which columns are loaded by SNDML.
 
