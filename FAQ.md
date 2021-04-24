@@ -6,9 +6,15 @@ OR
 
 Use `action: sync` to compare timestamps (`sys_updated_on`) between the source and the target.
 
-### What if the name of a ServiceNow field is longer than the database field name limit?
+### How do I get display values for reference fields?
 
-You can rename a field by editing the `fieldmaps` section of `sqltemplates.xml` as describe in [[Templates]].
+You will need to load the reference table and use a join to include the display value in your SQL query.
+
+The recommended architecture is to use two separate database schemas:
+* A schema with the raw data from ServiceNow
+* A schema with database views for end user reporting
+
+The reporting schema should handle any necessary joins, and only include appropriate rows and columns.
 
 ### What happens if a new field is added to the ServiceNow source table?
 
@@ -20,15 +26,9 @@ When SNDML starts processing, it compares the list of fields in the source table
 
 Use `ALTER TABLE` to drop the columns.
 
-### How do I get display values for reference fields?
+### What if the name of a ServiceNow field is longer than the database field name limit?
 
-You will need to load the reference table and use a join to include the display value in your SQL query.
-
-The recommended architecture is to use two separate database schemas:
-* A schema with the raw data from ServiceNow
-* A schema with database views for end user reporting
-
-The reporting schema should handle any necessary joins, and only include appropriate rows and columns.
+You can rename a field by editing the `fieldmaps` section of `sqltemplates.xml` as describe in [[Templates]].
 
 ### Why are records with empty sys_created_on not loaded?
 
