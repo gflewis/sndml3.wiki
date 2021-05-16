@@ -24,7 +24,7 @@ Beginning with version 3.4 there is a contributed app, DataPump, on the ServiceN
 * [[Non-admin]] - Using a ServiceNow account that does not have admin role
 * [[Domain Separation]] - Using a domain separated ServiceNow instance
 * [[FAQ]] - Frequently Asked Questions
-#### ServiceNow Community Articles
+#### DataPump App (ServiceNow Community Articles)
 * [Exporting to MySQL, Oracle or SQL Server with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=90628858db7f2010030d443039961918)
 * [Scheduling database exports with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=8574206cdbbb2010fb1e0b55ca9619d7)
 * [Optimizing database exports with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=97a7e620db7760101cd8a345ca961916)
