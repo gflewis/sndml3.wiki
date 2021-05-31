@@ -24,6 +24,7 @@ Prior to 3.2 `datamart.schema` was optional. As of 3.2 it is recommended that `d
 * For MySQL, `datamart.schema` should be the name of the database
 * For Oracle, `datamart.schema` should be the name of the user
 * For Microsoft SQL Server, `datamart.schema` should be `dbo`
+* For SQLite, `datamart.schema` should be `main`
 
 ## Variable Substitution 
 
