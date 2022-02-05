@@ -26,6 +26,8 @@ Prior to 3.2 `datamart.schema` was optional. As of 3.2 it is recommended that `d
 * For Microsoft SQL Server, `datamart.schema` should be `dbo`
 * For SQLite, `datamart.schema` should be `main`
 
+As of 3.4.4 you can omit username, password and schema if your database is SQLite. You only need to provide a URL.
+
 ## Variable Substitution 
 
 As of 3.1.2 the loader will interpolate environment variables using the notation `${varname}`. For example, if the environment variable `SNDML_CONFIG` has been defined, then you can do something like this:
