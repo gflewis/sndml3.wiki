@@ -2,7 +2,7 @@
 JUnit tests rely on a property file named `src/test/resouces/junit.properties`. 
 
 ## JUnit ServiceNow Instance
-These tests are designed to be run against a ServiceNow Personal Developer Instance (PDI).
+JUnit tests are designed to be run against a ServiceNow Personal Developer Instance (PDI).
 
 JUnit tests require installation of the "Agile Development 2.0" plugin.
 
