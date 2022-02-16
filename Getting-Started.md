@@ -4,7 +4,7 @@ database named "sndm". You will need a copy of the JAR file <code>sndml-3.<var>n
 You can download the JAR files from this location:
 * https://github.com/gflewis/sndml3/releases
 
-The ZIP file should contain JARs for MySQL, PostgreSQL, Oracle, and Microsoft SQL Server.
+The ZIP file should contain JARs for MySQL, PostgreSQL, Oracle, Microsoft SQL Server, and SQLite.
 
 To use the Datamart Loader you need a properties file ([[connection profile]]) that looks like this:
 
@@ -21,6 +21,7 @@ Beginning with version 3.2 it is recommended that `datamart.schema` be specified
 * For MySQL, the schema should be the name of the database
 * For Oracle, the schema should be the name of the user
 * For Microsoft SQL Server, the schema should be `dbo`
+* For SQLite, `datamart.schema`, `datamart.username` and `datamart.password` can be omitted beginning with version 3.4.4.
 
 You can specify the ServiceNow instance using an instance name, or a full URL.
 
