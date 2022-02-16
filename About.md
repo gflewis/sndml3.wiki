@@ -1,6 +1,6 @@
 **SNDML** (ServiceNow Data Mart Loader) evolved from a project started in 2012 to create a Java application that could load data from ServiceNow into an SQL database. Work on version 3.x begin in 2017. The application uses the REST and SOAP APIs to extract meta-data and data from ServiceNow. It creates tables in an SQL database based on ServiceNow meta-data. 
 
-This site provides pre-built JAR files for Oracle, Microsoft SQL Server, MySQL and PostgreSQL. Because **sndml3** relies on JDBC for database interaction, it should work with any relational database.
+This site provides pre-built JAR files for Oracle, Microsoft SQL Server, MySQL, PostgreSQL and SQLite. Because **sndml3** relies on JDBC for database interaction, it should work with any relational database.
 
 Beginning with version 3.4, SNDML can run in four modes
 * `--table` - Simple table load. The name of a ServiceNow table is passed as a command line argument.
