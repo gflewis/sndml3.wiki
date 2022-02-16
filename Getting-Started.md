@@ -4,7 +4,7 @@ database named "sndm". You will need a copy of the JAR file <code>sndml-3.<var>n
 You can download the JAR files from this location:
 * https://github.com/gflewis/sndml3/releases
 
-The ZIP file should contain JARs for MySQL, PostgreSQL, Oracle, Microsoft SQL Server, and SQLite.
+The ZIP file should contain JARs for MySQL, PostgreSQL, Oracle, Microsoft SQL Server and SQLite.
 
 To use the Datamart Loader you need a properties file ([[connection profile]]) that looks like this:
 
