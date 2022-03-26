@@ -43,11 +43,11 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | Property Name | Added | Notes / Description |
 | ------------- | ----- | ----------- |
 | `datamart.dialect` | 3.0 | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
-| `datamart.password` | 3.0 | Required. |
+| `datamart.password` | 3.0 | Required unless database is SQLite. |
 | `datamart.schema` | 3.0 | Recommended. Refer to notes above. |
 | `datamart.templates` | 3.0 | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
 | `datamart.url` | 3.0 | Required. JDBC URL for the target database. Refer to the documentation for your selected JDBC driver. |
-| `datamart.username` | 3.0 | Required. User name for the target database. |
+| `datamart.username` | 3.0 | Required unless database is SQLite. User name for the target database. |
 | `daemon.agent` | 3.4.0 | Name of the Agent record in the ServiceNow DataPump App. Only applicable for <tt>&#8209;&#8209;scan</tt> or <tt>&#8209;&#8209;daemon</tt>. |
 | `daemon.continue` | 3.4.0 | Controls whether or not the daemon will continue running after encountering an IO error in communication with ServiceNow or the database. If “true” then it writes an error to the log and goes back to sleep. If “false” then it will immediately abort. |
 | `daemon.interval` | 3.4.0 | Number of seconds. Controls the daemon polling interval. Only applicable for <tt>&#8209;&#8209;daemon</tt>. ||
