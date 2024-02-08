@@ -16,8 +16,8 @@
 
 ### Action
 Action is set to one of the following values:
-* [[update|Actions#Update]] - Update an existing record based on the `sys_id`. If no record exists a new one will be inserted.
-* [[insert|Actions#Insert]] - Insert a new record. If there is is a constraint violation (_e.g._ duplicate key) then the record will be skipped.
+* [[update|Actions#Update]] - Update existing records based on the `sys_id`. If no record exists a new one will be inserted.
+* [[insert|Actions#Insert]] - Insert new records. If there is is a constraint violation (_e.g._ duplicate key) then the record will be skipped.
 * [[sync|Actions#Sync]] - Compare the values for `sys_updated_on` and insert, update, delete or skip target records as appropriate.
 * [[create|Actions#Create]] - Create an empty table. (Available since 3.4.0.)
 * [[execute|Actions#Execute]] - Execute an arbitrary SQL statement. (Available since 3.4.0.)
