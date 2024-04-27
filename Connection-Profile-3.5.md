@@ -15,15 +15,15 @@ If you do not have production ACLs granting read access to these tables, then yo
 ## Reference
 | Property Name | Vers | Alternate | Notes / Description |
 | ------------- | ---- | --------- | --------------------|
-| `reader.instance` | 3.0 | `servicenow.instance` | Required. You can specify the ServiceNow instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
-| `reader.password` | 3.0 | `servicenow.password` | Required. |
-| `reader.username` | 3.0 | `servicenow.username` | Required. |
-| `reader.pagesize` | 3.4.0 | `servicenow.pagesize` | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
-| `reader.verify_session` | 3.0 | `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
-| `reader.verify_timezone` | 3.1.2 | `servicenow.verify_timezone` | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
-| `app.instance` | 3.0 | | URL used to connect to ServiceNow App |
-| `app.password` | 3.0 | | Required if `app.instance` is specified. |
-| `app.username` | 3.0 | | Required if `app.instance` is specified. |
-| `schema.instance` | 3.0 | | Name or URL of the instance from which schema information will be obtained. Default is `reader.instance`. Not applicable if `app.instance` is specified. |
-| `schema.password` | 3.0 | | Required if `schema.instance` is specified. |
-| `schema.username` | 3.0 | | Required if `schema.instance` is specified.. |
+| `reader.instance` | 3.5 | `servicenow.instance` | Required. You can specify the ServiceNow instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
+| `reader.password` | 3.5 | `servicenow.password` | Required. |
+| `reader.username` | 3.5 | `servicenow.username` | Required. |
+| `reader.pagesize` | 3.5 | `servicenow.pagesize` | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
+| `reader.verify_session` | 3.5 | `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
+| `reader.verify_timezone` | 3.5 | `servicenow.verify_timezone` | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
+| `app.instance` | 3.5 | | URL used to connect to ServiceNow App |
+| `app.password` | 3.5 | | Required if `app.instance` is specified. |
+| `app.username` | 3.5 | | Required if `app.instance` is specified. |
+| `schema.instance` | 3.5 | | Name or URL of the instance from which schema information will be obtained. Default is `reader.instance`. Not applicable if `app.instance` is specified. |
+| `schema.password` | 3.5 | | Required if `schema.instance` is specified. |
+| `schema.username` | 3.5 | | Required if `schema.instance` is specified.. |
