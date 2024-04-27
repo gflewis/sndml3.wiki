@@ -1,5 +1,25 @@
 ## 🚫 This page documents 3.5 planned functionality
 
+## Connection Profile
+The Connection Profile is a properties file that looks like this:
+
+    reader.instance=dev00000
+    reader.username=admin
+    reader.password=secret
+    database.url=jdbc:mysql://localhost/sndm
+    database.schema=sndm
+    database.username=admin
+    database.password=secret
+
+The connection profile is specified with the `-p` command line option.
+
+<pre>
+java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
+</pre>
+
+## Release 3.5
+The 3.5 release renames a number of properties in the Connection Profile. Alternate names for many properties are provided to maintain backwards compatibility with property files created for earlier releases.
+
 ## ServiceNow Connections
 If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts to connect to your ServiceNow instance.
 * `app` &mdash; This account is used to connect to the DataPump App, but is not used to read data. This account should be granted `x_108443_sndml.daemon` role.
@@ -10,7 +30,7 @@ If you are **NOT** using the DataPump App, then you only need to specify a `read
 * `sys_dictionary`
 * `sys_glide_object` 
 
-If you do not have production ACLs granting read access to these tables, then you have the option of reading dictionary from one instance (_e.g._ a non-production instance) and data from a different instance (_e.g._ a production instance). This option is not applicable if using the DataPump App since the app provides schema information via a scripted API.
+If you do not have production ACLs granting read access to these tables, then you have the option of reading dictionary from one instance (_e.g._ a non-production instance) and data from a different instance (_e.g._ a production instance). This option is not applicable if using the DataPump App since the App provides schema information via a scripted API.
 
 ## Database Connection
 
@@ -22,8 +42,8 @@ Database `username`, `password` and `schema` are required unless you are using S
 * For SQLite, `datamart.schema` should be `main` or left blank
 
 ## Reference
-| Property Name | Vers | Alternate Name | Notes / Description |
-| ------------- | ---- | -------------- | --------------------|
+| Property Name | Release | Alternate Name | Notes / Description |
+| ------------- | ------- | -------------- | --------------------|
 | `reader.instance` | 3.5 | `servicenow.instance` | Required. Name or URL of the ServiceNow instance from which data records will be retrieved. You can specify an instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
 | `reader.username` | 3.5 | `servicenow.username` | Required. |
 | `reader.password` | 3.5 | `servicenow.password` | Required. |
@@ -35,7 +55,7 @@ Database `username`, `password` and `schema` are required unless you are using S
 | `app.password` | 3.5 | `servicenow.password` | Required if `app.instance` is specified. |
 | `app.scope` | 3.5 | `daemon.scope` | Default is `x_108443_sndml` |
 | `app.agent` | 3.5 | `daemon.agent` | Default is `main` |
-| `dict.instance` | 3.5 | `servicenow.instance` or `reader.instance` | Name or URL of the instance from which schema information will be obtained. This is optional and the default is to use `reader.instance`. This property is not applicable if using the DataPump app (_i.e._ if `app.instance` is specified.) |
+| `dict.instance` | 3.5 | `servicenow.instance` or `reader.instance` | Name or URL of the instance from which dictionary information will be obtained. This is optional and the default is to use `reader.instance`. This property is not applicable if using the DataPump app (_i.e._ if `app.instance` is specified.) |
 | `dict.username` | 3.5 | `servicenow.username` or `reader.username` | Required only if `dict.instance` is specified. |
 | `dict.password` | 3.5 | `servicenow.password` or `reader.password` | Required only if `dict.instance` is specified. |
 | `database.url` | 3.5 | `datamart.url` | Required. JDBC URL for the target database. Refer to the documentation for your selected JDBC driver. |
