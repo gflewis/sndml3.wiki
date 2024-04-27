@@ -13,8 +13,8 @@ If you are **NOT** using the DataPump App, then 3.5 provides an option to use a 
 If you do not have production ACLs granting read access to these tables, then you have the option of reading schema information from one instance and data from a different instance. This option is not applicable if using the DataPump App since the app provides schema information via a scripted API.
 
 ## Reference
-| Property Name | Vers | Alternate | Notes / Description |
-| ------------- | ---- | --------- | --------------------|
+| Property Name | Vers | Alternate Name | Notes / Description |
+| ------------- | ---- | -------------- | --------------------|
 | `reader.instance` | 3.5 | `servicenow.instance` | Required. You can specify the ServiceNow instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
 | `reader.password` | 3.5 | `servicenow.password` | Required. |
 | `reader.username` | 3.5 | `servicenow.username` | Required. |
