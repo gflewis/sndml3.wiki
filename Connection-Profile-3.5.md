@@ -16,16 +16,16 @@ If you do not have production ACLs granting read access to these tables, then yo
 | Property Name | Vers | Alternate Name | Notes / Description |
 | ------------- | ---- | -------------- | --------------------|
 | `reader.instance` | 3.5 | `servicenow.instance` | Required. Name or URL of the ServiceNow instance from which data records will be retrieved. You can specify an instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
-| `reader.password` | 3.5 | `servicenow.password` | Required. |
 | `reader.username` | 3.5 | `servicenow.username` | Required. |
+| `reader.password` | 3.5 | `servicenow.password` | Required. |
 | `reader.pagesize` | 3.5 | `servicenow.pagesize` | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
 | `reader.verify_session` | 3.5 | `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
 | `reader.verify_timezone` | 3.5 | `servicenow.verify_timezone` | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
 | `app.instance` | 3.5 | `servicenow.instance` | Recommended if using the **DataPump** app. Name or URL of the instance where the app is installed. |
-| `app.password` | 3.5 | `servicenow.password` | Required if `app.instance` is specified. |
 | `app.username` | 3.5 | `servicenow.username` | Required if `app.instance` is specified. |
+| `app.password` | 3.5 | `servicenow.password` | Required if `app.instance` is specified. |
 | `app.scope` | 3.5 | `daemon.scope` | Default is `x_108443_sndml` |
 | `app.agent` | 3.5 | `daemon.agent` | Default is `main` |
-| `schema.instance` | 3.5 | | Optional. Name or URL of the instance from which schema information will be obtained. Default is `reader.instance`. Not applicable if `app.instance` is specified. |
-| `schema.password` | 3.5 | | Required only if `schema.instance` is specified. |
-| `schema.username` | 3.5 | | Required only if `schema.instance` is specified.. |
+| `schema.instance` | 3.5 | `servicenow.instance` or `reader.instance` | Optional. Name or URL of the instance from which schema information will be obtained. Default is `reader.instance`. Not applicable if `app.instance` is specified. |
+| `schema.username` | 3.5 | `servicenow.username` or `reader.username` | Required only if `schema.instance` is specified. |
+| `schema.password` | 3.5 | `servicenow.password` or `reader.password` | Required only if `schema.instance` is specified. |
