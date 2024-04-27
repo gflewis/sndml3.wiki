@@ -1,16 +1,25 @@
 ## 🚫 This page documents 3.5 planned functionality
 
-## ServiceNow Accounts
+## ServiceNow Connections
 If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts to connect to your ServiceNow instance.
-* **app** &mdash; This account is used to connect to the Datapump App but not to read data. This account should be granted `x_108443_sndml.daemon` role.
-* **reader** &mdash; This account is used to read ServiceNow data records. This account should be granted `snc_read_only` role, plus additional roles as required to access records being exported.
+* `app` &mdash; This account is used to connect to the DataPump App, but is not used to read data. This account should be granted `x_108443_sndml.daemon` role.
+* `reader` &mdash; This account is used to read data records from the instance. This account should be granted `snc_read_only` role, plus additional roles as required to access the records being exported.
 
-If you are **NOT** using the DataPump App, then an option is provided to use a separate `dict` account for obtaining ServiceNow schema information. SNDML requires access to the following tables in order to read the schema:
+If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, an option is provided to use a separate `dict` account for obtaining ServiceNow schema information. SNDML requires access to the following tables in order to read the schema:
 * `sys_db_object`
 * `sys_dictionary`
 * `sys_glide_object` 
 
 If you do not have production ACLs granting read access to these tables, then you have the option of reading dictionary from one instance (_e.g._ a non-production instance) and data from a different instance (_e.g._ a production instance). This option is not applicable if using the DataPump App since the app provides schema information via a scripted API.
+
+## Database Connection
+
+Database `username`, `password` and `schema` are required unless you are using SQLite. For SQLite you only need to provide a URL. The value of `datamart.schema` will vary based on the DBMS.
+
+* For MySQL, `datamart.schema` should be the name of the database
+* For Oracle, `datamart.schema` should be the name of the user
+* For Microsoft SQL Server, `datamart.schema` should be `dbo`
+* For SQLite, `datamart.schema` should be `main` or left blank
 
 ## Reference
 | Property Name | Vers | Alternate Name | Notes / Description |
@@ -27,5 +36,13 @@ If you do not have production ACLs granting read access to these tables, then yo
 | `app.scope` | 3.5 | `daemon.scope` | Default is `x_108443_sndml` |
 | `app.agent` | 3.5 | `daemon.agent` | Default is `main` |
 | `dict.instance` | 3.5 | `servicenow.instance` or `reader.instance` | Name or URL of the instance from which schema information will be obtained. This is optional and the default is to use `reader.instance`. This property is not applicable if using the DataPump app (_i.e._ if `app.instance` is specified.) |
-| `dict.username` | 3.5 | `servicenow.username` or `reader.username` | Required only if `schema.instance` is specified. |
-| `dict.password` | 3.5 | `servicenow.password` or `reader.password` | Required only if `schema.instance` is specified. |
+| `dict.username` | 3.5 | `servicenow.username` or `reader.username` | Required only if `dict.instance` is specified. |
+| `dict.password` | 3.5 | `servicenow.password` or `reader.password` | Required only if `dict.instance` is specified. |
+| `database.url` | 3.5 | `datamart.url` | Required. JDBC URL for the target database. Refer to the documentation for your selected JDBC driver. |
+| `database.username` | 3.5 | `datamart.username` | Required unless database is SQLite. User name for the target database. |
+| `database.password` | 3.5 | `datamart.password` | Required unless database is SQLite. |
+| `database.dialect` | 3.5 | `datamart.dialect` | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
+| `database.schema` | 3.5 | `datamart.schema` | Recommended. Refer to notes above. |
+| `database.templates` | 3.5 | `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
+
+
