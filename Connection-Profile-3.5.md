@@ -2,10 +2,10 @@
 
 ## ServiceNow Accounts
 If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts to connect to your ServiceNow instance.
-* **app** - This account is used to connect to the Datapump App but not to read data. This account should be granted `x_108443_sndml.daemon` role.
-* **reader** - This account is used to read ServiceNow data records. This account should be granted `snc_read_only` role, plus additional roles as required to access records being exported.
+* **app** &mdash; This account is used to connect to the Datapump App but not to read data. This account should be granted `x_108443_sndml.daemon` role.
+* **reader** &mdash; This account is used to read ServiceNow data records. This account should be granted `snc_read_only` role, plus additional roles as required to access records being exported.
 
-If you are **NOT** using the DataPump App, then 3.5 provides an option to use a separate account for obtaining ServiceNow schema information. In order to read the schema, SNDML requires access to the following tables:
+If you are **NOT** using the DataPump App, then an option is provided to use a separate account for obtaining ServiceNow schema information. SNDML requires access to the following tables in order to read the schema:
 * `sys_db_object`
 * `sys_dictionary`
 * `sys_glide_object` 
@@ -26,6 +26,6 @@ If you do not have production ACLs granting read access to these tables, then yo
 | `app.password` | 3.5 | `servicenow.password` | Required if `app.instance` is specified. |
 | `app.scope` | 3.5 | `daemon.scope` | Default is `x_108443_sndml` |
 | `app.agent` | 3.5 | `daemon.agent` | Default is `main` |
-| `schema.instance` | 3.5 | `servicenow.instance` or `reader.instance` | Optional. Name or URL of the instance from which schema information will be obtained. Default is `reader.instance`. Not applicable if `app.instance` is specified. |
+| `schema.instance` | 3.5 | `servicenow.instance` or `reader.instance` | Name or URL of the instance from which schema information will be obtained. This is optional and the default is to use `reader.instance`. This property is not applicable if using the DataPump app (_i.e._ if `app.instance` is specified.) |
 | `schema.username` | 3.5 | `servicenow.username` or `reader.username` | Required only if `schema.instance` is specified. |
 | `schema.password` | 3.5 | `servicenow.password` or `reader.password` | Required only if `schema.instance` is specified. |
