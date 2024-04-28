@@ -50,11 +50,11 @@ Database `username`, `password` and `schema` are required unless you are using S
 | `reader.pagesize` | 3.5 | `servicenow.pagesize` | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
 | `reader.verify_session` | 3.5 | `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
 | `reader.verify_timezone` | 3.5 | `servicenow.verify_timezone` | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
+| `app.agent` | 3.5 | `daemon.agent` | Required if using the **DataPump** app. |
+| `app.scope` | 3.5 | `daemon.scope` | Optional. Default is `x_108443_sndml` |
 | `app.instance` | 3.5 | `servicenow.instance` | Recommended if using the **DataPump** app. Name or URL of the instance where the app is installed. |
 | `app.username` | 3.5 | `servicenow.username` | Required if `app.instance` is specified. |
 | `app.password` | 3.5 | `servicenow.password` | Required if `app.instance` is specified. |
-| `app.scope` | 3.5 | `daemon.scope` | Default is `x_108443_sndml` |
-| `app.agent` | 3.5 | `daemon.agent` | Default is `main` |
 | `dict.instance` | 3.5 | `servicenow.instance` or `reader.instance` | Name or URL of the instance from which dictionary information will be obtained. This is optional and the default is to use `reader.instance`. This property is not applicable if using the DataPump app (_i.e._ if `app.instance` is specified.) |
 | `dict.username` | 3.5 | `servicenow.username` or `reader.username` | Required only if `dict.instance` is specified. |
 | `dict.password` | 3.5 | `servicenow.password` or `reader.password` | Required only if `dict.instance` is specified. |
