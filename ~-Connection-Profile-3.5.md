@@ -1,4 +1,4 @@
-## 🚫 This page documents 3.5 planned functionality
+## 🚫 This page documents unreleased 3.5 functionality
 
 ## Connection Profile
 The Connection Profile is a properties file that looks like this:
@@ -18,7 +18,7 @@ java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
 </pre>
 
 ## Release 3.5
-The 3.5 release renames a number of properties in the Connection Profile. Alternate names for many properties are provided to maintain backwards compatibility with property files created for earlier releases.
+Release 3.5 introduces new properties for ServiceNow connections and renames a number of existing properties. The most significant change is that 3.5 uses separate connections (and separate credentials) for reading data tables and for communications with the DataPump App. In the first case read-only credentials are recommended while in the second case read-write credentials are required. Alternate names for many properties are provided in order to maintain backwards compatibility with property files created for earlier releases.
 
 ## ServiceNow Connections
 If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts to connect to your ServiceNow instance.
