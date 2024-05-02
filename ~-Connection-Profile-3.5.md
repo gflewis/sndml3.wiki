@@ -22,8 +22,8 @@ Release 3.5 introduces new properties for ServiceNow connections and renames a n
 
 ## ServiceNow Connections
 If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts to connect to your ServiceNow instance.
-* `app` &mdash; This account is used to connect to the DataPump App, but is not used to read data. This account should be granted `x_108443_sndml.daemon` role.
-* `reader` &mdash; This account is used to read data records from the instance. This account should be granted `snc_read_only` role, plus additional roles as required to access the records being exported.
+* `reader` &mdash; These credentials are used to read data records from the instance. This account should be granted `snc_read_only` role, plus additional roles as required to access the records being exported.
+* `app` &mdash; These credentials are used to connect to the DataPump App, but are not used to read data. This account should be granted `x_108443_sndml.daemon` role. This account is unnecessary if you are using the command line (YAML) loader.
 
 If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, an option is provided to use a separate `dict` account for obtaining ServiceNow schema information. SNDML requires access to the following tables in order to read the schema:
 * `sys_db_object`
