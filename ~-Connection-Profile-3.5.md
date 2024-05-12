@@ -77,5 +77,5 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `database.templates` | `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
 | `loader.metrics_folder` | | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
 | `loader.warn_on_truncate` | | Causes a warning will be written to the log whenever a field is truncated when written to the database. 
-
-
+| `server.port` | | Required if using `--server` |
+| `daemon.interval` | | Required if using `--daemon` |
