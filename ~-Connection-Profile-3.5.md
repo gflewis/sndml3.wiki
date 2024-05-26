@@ -75,6 +75,7 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `database.dialect` | `datamart.dialect` | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
 | `database.schema` | `datamart.schema` | Recommended. Refer to notes above. |
 | `database.templates` | `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
+| `database.timezone` | | This is normally **not** specified. If omitted then "GMT" will be used. If set to "default" then the time zone of the Java VM will be used. |
 | `loader.metrics_folder` | | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
 | `loader.warn_on_truncate` | | Causes a warning will be written to the log whenever a field is truncated when written to the database. 
 | `server.port` | | Required if using `--server` |
