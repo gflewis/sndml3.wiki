@@ -26,9 +26,13 @@ In 3.5 it will look like this
     app.username=datamart.agent
     app.password=secret
     app.agent=main
-     app.scope=x_108443_sndml
+    app.scope=x_108443_sndml
 
     database.url=jdbc:mysql://localhost/sndm
     database.schema=sndm
     database.username=admin
     database.password=secret
+
+The ServiceNow table layout is pulled through a Scripted REST API, so you no longer need to worry about access to `sys_dictionary` and `sys_db_object`.
+
+The new version of the Scoped ServiceNow app and the associated Java app provide new mechanisms for running jobs. Previously (in 3.4.7), it was necessary to poll the ServiceNow instance for jobs ready to run. The new release allows the Java app to be installed on a MID Server or an HTTP Server, so that jobs can be started immediately.
