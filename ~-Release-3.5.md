@@ -6,17 +6,18 @@ Release 3.5 is a significant upgrade to SNDML, and contains a number of enhancem
 
 This is done primarily for security reasons. When reading data from your instance, it is recommended that you use a read-only account. (This is done by granting the role `snc_read_only` to the user.) The account which interacts with the scoped app is NOT a read-only account. However, this account interacts only through scripted Web Services.
 
-Whereas in 3.4.7 you might have a connection profile that looks like this:
+Whereas in 3.4.7 you might have a Connection Profile that looks like this:
 
     servicenow.instance=dev00000
     servicenow.username=admin
     servicenow.password=secret
+
     datamart.url=jdbc:mysql://localhost/sndm
-    datamart.schema=sndm
     datamart.username=admin
     datamart.password=secret
+    datamart.schema=sndm
 
-In 3.5 it will look like this
+In 3.5 it will look like this:
 
     reader.instance=dev00000
     reader.username=datamart.reader
@@ -29,9 +30,11 @@ In 3.5 it will look like this
     app.scope=x_108443_sndml
 
     database.url=jdbc:mysql://localhost/sndm
-    database.schema=sndm
     database.username=admin
     database.password=secret
+    database.schema=sndm
+
+There has been some attempt made, for now, to support backwards compatibility with the old property prefixes.
 
 The ServiceNow table layout is pulled through a Scripted REST API, so you no longer need to worry about access to `sys_dictionary` and `sys_db_object`.
 
