@@ -1,7 +1,7 @@
 ## Introduction
 This page describes ServiceNow APIs created by installation of the DataPump App
 
-## Get Table Schema
+## Schema
 **HTTP Method:** GET
 
 #### Path
@@ -12,7 +12,7 @@ This page describes ServiceNow APIs created by installation of the DataPump App
 
 #### Sample Output
 
-## Get Run List
+## Job Run List
 Returns a list of jobs in a `ready` state.
 
 **HTTP Method:** GET
@@ -32,7 +32,7 @@ Returns a list of jobs in a `ready` state.
       ]
     }
 
-## Get Run
+## Job Run
 
 **HTTP Method:** GET
 
@@ -46,10 +46,8 @@ Returns a list of jobs in a `ready` state.
 #### Input Parameters
 
 
-## Put Run Status
-Used to update the status of a `x_108443_sndml_action_run` record.
-
 **HTTP Method:** PUT
+Used to update the status of a `x_108443_sndml_action_run` record.
 
 #### Path
 `/jobrun/{sys_id}`
