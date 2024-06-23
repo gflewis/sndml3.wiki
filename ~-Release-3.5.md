@@ -1,4 +1,4 @@
-Release 3.5.0 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the DataPump scoped app. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.7 for now, as this release has been stable for since June 2022.
+Release 3.5.0 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the DataPump scoped app. The Java code has been significantly refactored. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.7 for now, as this release has been stable for since June 2022.
 
 3.5.0 introduces significant changes in the Connection Profile. The most significant change is that the app now uses two separate sets of credentials for connecting to the ServiceNow instance:
 * a user for reading ServiceNow data
