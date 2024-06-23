@@ -1,7 +1,7 @@
 Release 3.5 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the DataPump scoped app. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.7 for now, as this release has been stable for since June 2022.
 
 3.5 introduces significant changes in the Connection Profile. The most significant change is that the app now uses two separate sets of credentials for connecting to the ServiceNow instance:
-* a user for reading data files
+* a user for reading ServiceNow data
 * a user for interacting with the scoped app
 
 This is done primarily for security reasons. When reading data from your instance, it is recommended that you use a read-only account. (This is done by granting the role `snc_read_only` to the user.) The account which interacts with the scoped app is, of course, NOT a read-only account. However, this account interacts only through scripted Web Services.
