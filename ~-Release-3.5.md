@@ -1,6 +1,6 @@
-Release 3.5 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the DataPump scoped app. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.7 for now, as this release has been stable for since June 2022.
+Release 3.5.0 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the DataPump scoped app. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.7 for now, as this release has been stable for since June 2022.
 
-3.5 introduces significant changes in the Connection Profile. The most significant change is that the app now uses two separate sets of credentials for connecting to the ServiceNow instance:
+3.5.0 introduces significant changes in the Connection Profile. The most significant change is that the app now uses two separate sets of credentials for connecting to the ServiceNow instance:
 * a user for reading ServiceNow data
 * a user for interacting with the scoped app
 
@@ -17,7 +17,7 @@ Whereas in 3.4.7 you might have a Connection Profile that looks like this:
     datamart.password=secret
     datamart.schema=sndm
 
-In 3.5 it will look like this:
+In 3.5.0 it will look like this:
 
     reader.instance=dev00000
     reader.username=datamart.reader
