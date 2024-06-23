@@ -18,7 +18,7 @@ Returns a list of jobs in a `ready` state.
 **HTTP Method:** GET
 
 #### Path
-`/getrunlist`
+`/jobrunlist`
 
 #### Sample Output
 
