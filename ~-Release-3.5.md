@@ -4,7 +4,7 @@ Release 3.5 is a significant upgrade to SNDML, and contains a number of enhancem
 * a user for reading ServiceNow data
 * a user for interacting with the scoped app
 
-This is done primarily for security reasons. When reading data from your instance, it is recommended that you use a read-only account. (This is done by granting the role `snc_read_only` to the user.) The account which interacts with the scoped app is, of course, NOT a read-only account. However, this account interacts only through scripted Web Services.
+This is done primarily for security reasons. When reading data from your instance, it is recommended that you use a read-only account. (This is done by granting the role `snc_read_only` to the user.) The account which interacts with the scoped app is NOT a read-only account. However, this account interacts only through scripted Web Services.
 
 Whereas in 3.4.7 you might have a connection profile that looks like this:
 
