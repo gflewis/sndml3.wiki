@@ -1,5 +1,7 @@
+## Overview
 Release 3.5.0 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the DataPump scoped app. The Java code has been significantly refactored. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.6 for now, since it has been stable for since June 2022.
 
+## Connection Profile
 3.5.0 introduces significant changes in the Connection Profile. The most significant change is that the app now uses two separate sets of credentials for connecting to the ServiceNow instance:
 * a user for reading ServiceNow data
 * a user for interacting with the scoped app
@@ -41,10 +43,8 @@ In 3.5.0 it will look like this:
     database.password=secret
     database.schema=sndm
 
-There has been some attempt made, for now, to support backwards compatibility with the old property prefixes.
 
-
-
+## Scoped App Upgrade and new Command Line Options
 The new version of the Scoped ServiceNow app and the associated upgraded version of the Java app provide new mechanisms for running jobs. Previously (in 3.4.6), it was necessary to poll the ServiceNow instance for jobs ready to run. The new release allows the Java app to be installed on a MID Server or as an HTTP Server, so that jobs can be started immediately.
 
 The `--jobrun <sys_id>` command line option is designed for use when SNDML is installed on a MID Server. In this scenario, the DataPump App executes a PowerShell (for Windows) or Bash (for Linux) script on the MID Server as soon the **Job Run** is placed in a `Ready` state. The script executes a Java program (SNDML), passing in the `sys_id` of the **Job Run** as an argument. SNDML runs that single job and then shuts down.
