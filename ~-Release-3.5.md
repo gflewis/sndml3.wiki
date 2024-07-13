@@ -43,3 +43,13 @@ The new version of the Scoped ServiceNow app and the associated upgraded version
 The `--jobrun <sys_id>` command line option is designed for use when SNDML is installed on a MID Server. In this scenario, the DataPump App executes a PowerShell (for Windows) or Bash (for Linux) script on the MID Server as soon the Job Run is placed in a `Ready` state. The script executes a Java program, passing in the `sys_id` of the Job Run as an argument. The Java program executes that single job and then shuts down.
 
 The `--server` command line option implements `com.sun.net.httpserver.HttpServer`, which is a simple HTTP Server. The Java program listens on a TCP port for jobs that are ready to run. This implementation uses HTTP, and not HTTPS, which is okay since no identifying information is transmitted over the HTTP connection. The HTTP request simply contains the `sys_id` of the Job Run record. The Java program (Server) then connects to the ServiceNow instance over a secure HTTPS connection, and locates the Job Run. If the Job Run is not found or is not in a `Ready` state, then the HTTP Request is rejected and no identifying information is return. If the Job Run is found then the Server responds with an `OK` and starts running the job. All further communications occur over the secure HTTPS connection.
+
+If the `--server` command line option is used, then the HTTP is specified in the Connection Profile as shown here:
+
+    server.port=5124
+
+and also in Agent configuration as shown here:
+
+<img width="800" alt="http_server_host2" src="https://github.com/user-attachments/assets/48897b5b-1ae6-4058-bb00-a0fb2df9f554">
+
+
