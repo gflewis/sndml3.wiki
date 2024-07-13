@@ -4,7 +4,11 @@ Release 3.5.0 is a significant upgrade to SNDML, and contains a number of enhanc
 * a user for reading ServiceNow data
 * a user for interacting with the scoped app
 
-This is done primarily for security reasons. When reading data from your instance, it is recommended that you use a read-only account. (This is done by granting the role `snc_read_only` to the user.) The account which interacts with the scoped app is NOT a read-only account. However, this account interacts only through scripted Web Services.
+This is done primarily for security reasons. When reading data from your instance, it is recommended that you use a read-only account. (This is done by granting the role `snc_read_only` to the user.) 
+
+The account which interacts with the scoped app is NOT a read-only account. However, this account interacts only through scripted Web Services.
+
+The ServiceNow table layout is pulled through a Scripted REST API using the scoped app account, so you no longer need to worry about access to `sys_dictionary` and `sys_db_object`.
 
 Whereas in 3.4.6 you might have a Connection Profile that looks like this:
 
@@ -16,6 +20,9 @@ Whereas in 3.4.6 you might have a Connection Profile that looks like this:
     datamart.username=admin
     datamart.password=secret
     datamart.schema=sndm
+
+    daemon.agent=main
+    daemon.scope=x_108443_sndml
 
 In 3.5.0 it will look like this:
 
@@ -36,19 +43,19 @@ In 3.5.0 it will look like this:
 
 There has been some attempt made, for now, to support backwards compatibility with the old property prefixes.
 
-The ServiceNow table layout is pulled through a Scripted REST API, so you no longer need to worry about access to `sys_dictionary` and `sys_db_object`.
 
-The new version of the Scoped ServiceNow app and the associated upgraded version of the Java app provide new mechanisms for running jobs. Previously (in 3.4.6), it was necessary to poll the ServiceNow instance for jobs ready to run. The new release allows the Java app to be installed on a MID Server or an HTTP Server, so that jobs can be started immediately.
 
-The `--jobrun <sys_id>` command line option is designed for use when SNDML is installed on a MID Server. In this scenario, the DataPump App executes a PowerShell (for Windows) or Bash (for Linux) script on the MID Server as soon the Job Run is placed in a `Ready` state. The script executes a Java program, passing in the `sys_id` of the Job Run as an argument. The Java program executes that single job and then shuts down.
+The new version of the Scoped ServiceNow app and the associated upgraded version of the Java app provide new mechanisms for running jobs. Previously (in 3.4.6), it was necessary to poll the ServiceNow instance for jobs ready to run. The new release allows the Java app to be installed on a MID Server or as an HTTP Server, so that jobs can be started immediately.
 
-The `--server` command line option implements `com.sun.net.httpserver.HttpServer`, which is a simple HTTP Server. The Java program listens on a TCP port for jobs that are ready to run. This implementation uses HTTP, and not HTTPS, which is okay since no identifying information is transmitted over the HTTP connection. The HTTP request simply contains the `sys_id` of the Job Run record. The Java program (Server) then connects to the ServiceNow instance over a secure HTTPS connection, and locates the Job Run. If the Job Run is not found or is not in a `Ready` state, then the HTTP Request is rejected and no identifying information is return. If the Job Run is found then the Server responds with an `OK` and starts running the job. All further communications occur over the secure HTTPS connection.
+The `--jobrun <sys_id>` command line option is designed for use when SNDML is installed on a MID Server. In this scenario, the DataPump App executes a PowerShell (for Windows) or Bash (for Linux) script on the MID Server as soon the **Job Run** is placed in a `Ready` state. The script executes a Java program (SNDML), passing in the `sys_id` of the **Job Run** as an argument. SNDML runs that single job and then shuts down.
 
-If the `--server` command line option is used, then the HTTP is specified in the Connection Profile as shown here:
+The `--server` command line option implements `com.sun.net.httpserver.HttpServer`, which is a simple HTTP Server. The SNDML Server listens on a TCP port for jobs that are ready to run. SNDML listens on an HTTP port (not an HTTPS port).  This is okay since no identifying information is transmitted over the HTTP connection. The HTTP request simply contains the `sys_id` of the **Job Run** record. SNDML then connects to the ServiceNow instance over a secure HTTPS connection (using credentials from the Connection Profile), and locates the **Job Run** record using the `sys_id`. If the **Job Run** record is not found or is not in a `Ready` state, then the HTTP request is rejected and no identifying information is returned. If the Job Run is found then the Server responds with an `OK` and starts running the job. All further communications occur over the secure HTTPS connection using the `app.instance` credentials described above.
+
+If the `--server` command line option is used, then the HTTP port is specified in the Connection Profile as shown here:
 
     server.port=5124
 
-and also in Agent configuration as shown here:
+and also in the **Agent** configuration as shown here:
 
 <img width="800" alt="http_server_host2" src="https://github.com/user-attachments/assets/48897b5b-1ae6-4058-bb00-a0fb2df9f554">
 
