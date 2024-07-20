@@ -44,7 +44,7 @@ Details can be found in the file
 [/src/main/resources/property_names.xml](https://github.com/gflewis/sndml3/blob/master/src/main/resources/property_names.xml)
 
 For detailed information on available properties, please refer to one of these pages
-* [Connection Profile 3.4]
-* [Connection Profile 3.5]
+* [[Connection Profile 3.4]]
+* [[Connection Profile 3.5]]
 
 
