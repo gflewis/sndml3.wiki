@@ -1,3 +1,23 @@
+## Connection Profile
+The Connection Profile is a properties file that contains credentials for connecting to ServiceNow and to the SQL Database and other settings that control the behavior of the loader.
+
+The file is specified with the `-p` command line option.
+
+<pre>
+java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
+</pre>
+
+The Connection Profile looks like this:
+
+    servicenow.instance=dev00000
+    servicenow.username=admin
+    servicenow.password=secret
+
+    datamart.url=jdbc:mysql://localhost/sndm
+    datamart.schema=sndm
+    datamart.username=admin
+    datamart.password=secret
+
 ## Database Schema
 
 Prior to 3.2 `datamart.schema` was optional. As of 3.2 it is recommended that `datamart.schema` always be specified in the connection profile. Problems can occur if the database server contains tables with the same name in different schemas. The value of `datamart.schema` will vary based on the DBMS.
