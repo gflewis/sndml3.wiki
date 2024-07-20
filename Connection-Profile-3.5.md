@@ -1,14 +1,14 @@
 ## Connection Profile
 The Connection Profile is a properties file that looks like this:
 
-    reader.instance=dev00000
-    reader.username=datapump.reader
-    reader.password=******
-
     app.instance=dev00000
     app.username=datapump.agent
     app.password=******
     app.agent=demo
+
+    reader.instance=dev00000
+    reader.username=datapump.reader
+    reader.password=******
 
     database.url=jdbc:mysql://localhost/sndm
     database.schema=sndm
