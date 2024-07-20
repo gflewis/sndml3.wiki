@@ -39,7 +39,7 @@ Beginning with 3.5, the loader uses a separate ServiceNow connection for communi
 If you are using 3.5 but you are not using a scoped app (_i.e._ if you are using the YAML interface)
 then properties with an `app` prefix are ignored.
 
-The 3.5 Java code contains a property mapping function, which allows use of an old style property file with the later code.
+The 3.5 Java code contains a property mapping function, which allows use of an old style property file.
 Details can be found in the file 
 [/src/main/resources/property_names.xml](https://github.com/gflewis/sndml3/blob/master/src/main/resources/property_names.xml)
 
