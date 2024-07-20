@@ -1,5 +1,3 @@
-## 🚫 This page documents unreleased 3.5 functionality
-
 ## Connection Profile
 The Connection Profile is a properties file that looks like this:
 
@@ -17,20 +15,16 @@ The connection profile is specified with the `-p` command line option.
 java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
 </pre>
 
-## Release 3.5
-Release 3.5 introduces new properties for ServiceNow connections and renames a number of existing properties. The most significant change is that 3.5 uses separate connections (and separate credentials) for reading data tables and for communications with the DataPump App. In the first case read-only credentials are recommended while in the second case read-write credentials are required. Alternate names for many properties are provided in order to maintain backwards compatibility with property files created for earlier releases.
-
 ## ServiceNow Connections
-If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts to connect to your ServiceNow instance.
+Beginning with release 3.5, the loader uses two separate connections for communicating with the ServiceNow instance.
+If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts.
 * `reader` &mdash; These credentials are used to read data records from the instance. This account should be granted `snc_read_only` role, plus additional roles as required to access the records being exported.
 * `app` &mdash; These credentials are used to connect to the DataPump App, but are not used to read data. This account should be granted `x_108443_sndml.daemon` role. This account is unnecessary if you are using the command line (YAML) loader.
 
-If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, an option is provided to use a separate `dict` account for obtaining ServiceNow schema information. SNDML requires access to the following tables in order to read the schema:
+If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, you must insure that the account has read access to the following tables:
 * `sys_db_object`
 * `sys_dictionary`
 * `sys_glide_object` 
-
-If you do not have production ACLs granting read access to these tables, then you have the option of reading dictionary from one instance (_e.g._ a non-production instance) and data from a different instance (_e.g._ a production instance). This option is not applicable if using the DataPump App since the App provides schema information via a scripted API.
 
 ## Database Connection
 
