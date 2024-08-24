@@ -76,8 +76,8 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `database.templates` | `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
 | `database.autocreate` | `datamart.autocreate` | Causes tables in the SQL database to be created if they do not already exist. Defaults is "true". |
 | `database.timezone` |  | This is normally **not** specified. If omitted then "GMT" will be used. If set to "default" or "local" then the time zone of the Java VM will be used. |
+| `database.warn_on_truncate` |  | Causes a warning to be written to the log whenever a field is truncated when written to the database. Default is "true". |
 | `loader.metrics_folder` |  | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
-| `loader.warn_on_truncate` |  | Causes a warning will be written to the log whenever a field is truncated when written to the database. |
 | `daemon.interval` |  | Recommended if using `--daemon`. Interval in seconds. Default is 60. |
 | `daemon.continue` |  | Controls whether or not the daemon will continue running after encountering an IO error in communication with ServiceNow or the database. If “true” then it writes an error to the log and goes back to sleep. If “false” then it will immediately abort. |
 | `server.port` |  | Required if using `--server`. |
@@ -86,3 +86,4 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `server.pidfile` | `daemon.pidfile` | If specified, then the process ID will be written to this file. This is used in conjunction with a server or daemon. If you want to shut down the server then read the PID number from this file and send a `kill` signal to the PID. |
 | `server.shutdown_seconds` | `daemon.shutdown_seconds` | Seconds that the daemon or server will wait before aborting worker threads. Default is 30. |
 | `server.heartbeat` |  | Applicable if using `--server`. Interval in seconds that the HTTP server will send a heartbeat message to the scoped app confirming that it is still listening and that the `app` session is still active. Default is 300. Set to 0 to disable the heartbeat. |
+
