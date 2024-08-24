@@ -58,25 +58,31 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `reader.instance` | `servicenow.instance` | Required. Name or URL of the ServiceNow instance from which data records will be retrieved. You can specify an instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
 | `reader.username` | `servicenow.username` | Required. |
 | `reader.password` | `servicenow.password` | Required. |
+| `reader.domain` | `servicenow.domain` | For use in domain separated instances. This can be a single **sys_id** or a comma separated list of domains. Refer to [[Domain Separation]]. |
 | `reader.pagesize` | `servicenow.pagesize` | Number of records to be processed at a time if not overridden at the table level. Default is 200. |
-| `reader.verify_session` | `servicenow.verify_session` | Causes the loader, at startup, to verify that it can connect to ServiceNow by reading the **sys_user** record of the connecting user. Default is **true**. |
-| `reader.verify_timezone` | `servicenow.verify_timezone` | Causes an exception will be thrown if the ServiceNow user time zone is not "GMT". Default is **false**. |
 | `app.agent` | `daemon.agent` | Required if using the **DataPump** app. |
-| `app.scope` | `daemon.scope` | Optional. Default is `x_108443_sndml` |
-| `app.instance` | `servicenow.instance` | Recommended if using the **DataPump** app. Name or URL of the instance where the app is installed. |
+| `app.scope` | `daemon.scope` | Optional. Default is `x_108443_sndml`. |
+| `app.instance` | `servicenow.instance` | Required if using the **DataPump** app. Name or URL of the instance where the app is installed. |
 | `app.username` | `servicenow.username` | Required if `app.instance` is specified. |
 | `app.password` | `servicenow.password` | Required if `app.instance` is specified. |
-| `dict.instance` | `servicenow.instance` or `reader.instance` | Name or URL of the instance from which dictionary information will be obtained. This is optional and the default is to use `reader.instance`. This property is not applicable if using the DataPump app (_i.e._ if `app.instance` is specified.) |
-| `dict.username` | `servicenow.username` or `reader.username` | Required only if `dict.instance` is specified. |
-| `dict.password` | `servicenow.password` or `reader.password` | Required only if `dict.instance` is specified. |
+| `dict.instance` |  | Name or URL of the instance from which dictionary information will be obtained. This is optional and the default is to use `reader.instance`. This property is not applicable if using the DataPump app (_i.e._ if `app.instance` is specified.) |
+| `dict.username` |  | Required if `dict.instance` is specified. |
+| `disct.password` |  | Required if `dict.instance` is specified. |
 | `database.url` | `datamart.url` | Required. JDBC URL for the target database. Refer to the documentation for your selected JDBC driver. |
 | `database.username` | `datamart.username` | Required unless database is SQLite. User name for the target database. |
 | `database.password` | `datamart.password` | Required unless database is SQLite. |
 | `database.dialect` | `datamart.dialect` | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
-| `database.schema` | `datamart.schema` | Recommended. Refer to notes above. |
+| `database.schema` | `datamart.schema` | Recommended. See notes above. |
 | `database.templates` | `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
-| `database.timezone` | | This is normally **not** specified. If omitted then "GMT" will be used. If set to "default" then the time zone of the Java VM will be used. |
-| `loader.metrics_folder` | | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
-| `loader.warn_on_truncate` | | Causes a warning will be written to the log whenever a field is truncated when written to the database. 
-| `server.port` | | Required if using `--server` |
-| `daemon.interval` | | Required if using `--daemon` |
+| `database.autocreate` | `datamart.autocreate` | Defaults to true. |
+| `database.timezone` |  | This is normally **not** specified. If omitted then "GMT" will be used. If set to "default" then the time zone of the Java VM will be used. |
+| `loader.metrics_folder` |  | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
+| `loader.warn_on_truncate` |  | Causes a warning will be written to the log whenever a field is truncated when written to the database. |
+| `daemon.interval` |  | Recommended if using `--daemon`. Interval in seconds. Default is 60. |
+| `daemon.continue` |  | Controls whether or not the daemon will continue running after encountering an IO error in communication with ServiceNow or the database. If “true” then it writes an error to the log and goes back to sleep. If “false” then it will immediately abort. |
+| `server.port` |  | Required if using `--server` |
+| `server.backlog` |  | HTTP Server socket backlog. Default is 0. |
+| `server.threads` | `daemon.threads` | Maximum number of jobs that can be processed concurrently. Additional jobs will wait until a thread becomes available. Applicable for `--daemon` or `--server`. Default is 4. |
+| `server.pidfile` | `daemon.pidfile` | If specified, then the process ID will be written to this file. This is used in conjunction with a server or daemon. If you want to shut down the server then read the PID number from this file and send a `kill` signal to the PID. |
+| `server.shutdown_seconds` | `daemon.shutdown_seconds` | Seconds that the daemon or server will wait before aborting worker threads. Default is 30. |
+| `server.heartbeat` |  | Applicable if using `--server`. Interval in seconds that the HTTP server will send a heartbeat message to the scoped app confirming that it is still listening and that the `app` session is still active. Default is 300. Set to 0 to disable the heartbeat. |
