@@ -71,16 +71,16 @@ If the entire property value is enclosed in backticks, then it will be passed to
 | `database.url` | `datamart.url` | Required. JDBC URL for the target database. Refer to the documentation for your selected JDBC driver. |
 | `database.username` | `datamart.username` | Required unless database is SQLite. User name for the target database. |
 | `database.password` | `datamart.password` | Required unless database is SQLite. |
-| `database.dialect` | `datamart.dialect` | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the <drivers> element of the template and the JDBC prefix of the datamart URL. |
+| `database.dialect` | `datamart.dialect` | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the `drivers` element of the template and the JDBC prefix of the datamart URL. |
 | `database.schema` | `datamart.schema` | Recommended. See notes above. |
 | `database.templates` | `datamart.templates` | The name of an XML file to use for generating SQL statements. If not specified, the loader will use `sqltemplates.xml` which is embedded in the JAR. For information refer to [[Templates]]. |
-| `database.autocreate` | `datamart.autocreate` | Defaults to true. |
-| `database.timezone` |  | This is normally **not** specified. If omitted then "GMT" will be used. If set to "default" then the time zone of the Java VM will be used. |
+| `database.autocreate` | `datamart.autocreate` | Causes tables in the SQL database to be created if they do not already exist. Defaults is "true". |
+| `database.timezone` |  | This is normally **not** specified. If omitted then "GMT" will be used. If set to "default" or "local" then the time zone of the Java VM will be used. |
 | `loader.metrics_folder` |  | The name of a directory where metrics files are located. If not specified, metrics files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
 | `loader.warn_on_truncate` |  | Causes a warning will be written to the log whenever a field is truncated when written to the database. |
 | `daemon.interval` |  | Recommended if using `--daemon`. Interval in seconds. Default is 60. |
 | `daemon.continue` |  | Controls whether or not the daemon will continue running after encountering an IO error in communication with ServiceNow or the database. If “true” then it writes an error to the log and goes back to sleep. If “false” then it will immediately abort. |
-| `server.port` |  | Required if using `--server` |
+| `server.port` |  | Required if using `--server`. |
 | `server.backlog` |  | HTTP Server socket backlog. Default is 0. |
 | `server.threads` | `daemon.threads` | Maximum number of jobs that can be processed concurrently. Additional jobs will wait until a thread becomes available. Applicable for `--daemon` or `--server`. Default is 4. |
 | `server.pidfile` | `daemon.pidfile` | If specified, then the process ID will be written to this file. This is used in conjunction with a server or daemon. If you want to shut down the server then read the PID number from this file and send a `kill` signal to the PID. |
