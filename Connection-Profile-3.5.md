@@ -27,7 +27,7 @@ If you have installed and are using the DataPump App, then it is recommended tha
 * `reader` &mdash; These credentials are used to read data records from the instance. This account should be granted `snc_read_only` role, plus additional roles as required to access the records being exported.
 * `app` &mdash; These credentials are used to connect to the DataPump App, but are not used to read data. This account should be granted `x_108443_sndml.daemon` role. This account is unnecessary if you are using the command line (YAML) loader.
 
-If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, you must insure that the account has read access to the following tables:
+If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, you must insure that the account has read access to the following ServiceNow tables in order to create new SQL tables in the database:
 * `sys_db_object`
 * `sys_dictionary`
 * `sys_glide_object` 
@@ -49,8 +49,9 @@ The loader will interpolate environment variables using the notation `${varname}
 
 If the entire property value is enclosed in backticks, then it will be passed to `Runtime.exec()` for evaluation. For example, if you have the LastPass CLI installed in `/usr/local/bin`, then you may be able to do something like this:
 
-    servicenow.password=`/usr/local/bin/lpass show --password my.servicenow.password`
-    datamart.password=`/usr/local/bin/lpass show --password my.database.password`
+    reader.password=`/usr/local/bin/lpass show --password my.servicenow.reader.password`
+    app.password=`/usr/local/bin/lpass show --password my.servicenow.datapump.password`
+    database.password=`/usr/local/bin/lpass show --password my.database.password`
 
 ## List of Properties
 | Property Name | Alternate Name | Notes / Description |
