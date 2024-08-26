@@ -62,4 +62,9 @@ and also in the **Agent** configuration as shown here:
 
 <img width="800" alt="http_server_host2" src="https://github.com/user-attachments/assets/48897b5b-1ae6-4058-bb00-a0fb2df9f554">
 
+## Cancel an executing job
 
+The "Cancel" UI Action on the Job Run form works as follows:
+1. The **UI Action** sets the `status` field of the `x_108443_sndml_action_run` record to `cancelled`.
+2. The next time the Java app calls the `JobRunStatus PUT` API to update the status, the ServiceNow script detects that the record status has been changed, and it returns an HTTP of 410 (Gone).
+3. The Java code detects the 410 error, and throws a `JobCancelledException`.
