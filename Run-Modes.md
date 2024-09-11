@@ -19,6 +19,6 @@ Simple table loader. This mode is not intended for production use. However, if i
 ### 🟢 `--scan`
 Scan for and run all jobs which are in **Ready** state. After a job completes, the system will scan for additional jobs in **Ready** state. If there are no remaining jobs in **Ready** state then the program will terminate.
 ### 🟢 `--daemon`
-Similar to `--scan`, but the program runs in an endless loop. After performing a scan the program sleeps for some number of seconds (as configured in the Connection Profile) and then terminates.
+Similar to `--scan`, but the program runs in an endless loop. After performing a scan the program sleeps for some number of seconds (as configured in the [[Connection Profile 3.5]] and then terminates.
 ### 🟢 `--jobrun` _sys_id_
 ### 🟢 `--server`
