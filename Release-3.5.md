@@ -46,7 +46,10 @@ In 3.5 it will look like this:
 If you are not using the Scoped App, then your old connection profile should continue to work with 3.5.
 
 ## Scoped App Upgrade and new Command Line Options
+
 The new version of the Scoped ServiceNow app and the associated upgraded version of the Java app provide new mechanisms for running jobs. Previously (v3.4.6) it was necessary to poll the ServiceNow instance for jobs ready to run. The new release allows the Java app to be installed on a MID Server or as an HTTP Server, so that jobs can be started immediately.
+
+For details refer to [[Run Modes]].
 
 The `--jobrun <sys_id>` command line option is designed for use when SNDML is installed on a MID Server. In this scenario, the DataPump App executes a PowerShell (for Windows) or Bash (for Linux) script on the MID Server as soon the **Job Run** is placed in a `Ready` state. The script executes a Java program (SNDML), passing in the `sys_id` of the **Job Run** as an argument. SNDML runs that single job and then shuts down. In this case the **Agent** configuration will look like this:
 
