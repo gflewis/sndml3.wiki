@@ -1,5 +1,4 @@
 ### Frequently Asked Questions
-<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
 - [How can I keep my SQL table up to date without reloading everything?](#how-can-i-keep-my-sql-table-up-to-date-without-reloading-everything)
 - [How do I get display values for reference fields?](#how-do-i-get-display-values-for-reference-fields)
@@ -8,8 +7,6 @@
 - [What if the name of a ServiceNow field is longer than the database field name limit?](#what-if-the-name-of-a-servicenow-field-is-longer-than-the-database-field-name-limit)
 - [Why are records with empty sys_created_on not loaded?](#why-are-records-with-empty-sys_created_on-not-loaded)
 - [What can I do about timeout errors?](#what-can-i-do-about-timeout-errors)
-
-<!-- TOC end -->
 
 ### How can I keep my SQL table up to date without reloading everything?
 
