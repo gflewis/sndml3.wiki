@@ -16,7 +16,8 @@ The following modes are available beginning with version 3.5 and require install
 
 SNDML supports several different load operations. For details refer to [[Actions]]. The different actions are not available for simple table load. If the mode is `--table` then `action: update` is implied.
 
-The **DataPump** scoped application can be downloaded from the [[ServiceNow Developers Share Site|https://developer.servicenow.com/connect.do#!/share/user/content]].
+Beginning with 3.5.0.10 the latest release of the **DataPump** scoped application is included
+in the [[Release ZIP file|https://github.com/gflewis/sndml3/releases]].
 
 This program is freely distributed software. You are welcome to redistribute and/or modify it. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, explicit or implied. 
 
