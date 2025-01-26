@@ -7,7 +7,7 @@ The Java program can be run in several different modes.
 * `--yaml` - YAML configuration. The name of a YAML file is passed as a command line argument. For details refer to [[YAML Configuration]].
 
 The following modes are available beginning with version 3.4 and require installation of the DataPump Scoped App 1.1 or greater in the ServiceNow instance.
-* `--scan` - Connect to ServiceNow and query the [[DataPump Application|https://developer.servicenow.com/connect.do#!/share/contents/7145124_datapump_export_to_oracle_sql_server_mysql_or_postresql?v=1&t=PRODUCT_DETAILS]] for any jobs in "Ready" state. If jobs are found then process them and terminate.
+* `--scan` - Connect to ServiceNow and query the [[DataPump Application|https://gflewis.github.io/sndml3/]] for any jobs in "Ready" state. If jobs are found then process them and terminate.
 * `--daemon` - Same a "scan" except that the program runs in an endless loop periodically polling the **DataPump** application for jobs ready to run.
 
 The following modes are available beginning with version 3.5 and require installation of the **DataPump** Scoped App 3.5 or greater in the ServiceNow instance.
