@@ -3,6 +3,8 @@ The `bin` directory contains a collection of `bash` scripts for running SNDML. T
 
 These scripts assume that the environment variable `SNDML_HOME` is the name of the directory where SNDML has been installed, and that within `$SNDML_HOME` the following structure exists.
 
+The name of the [[Connection Profile]] must be either `.sndml_profile` or `sndml_profile` or `sndml.profile`.
+
 | File or directory | Description |
 | ----------------- | ----------- |
 | pom.xml | Maven POM file |
@@ -10,7 +12,7 @@ These scripts assume that the environment variable `SNDML_HOME` is the name of t
 | target/ | Location of JAR files |
 | configs/ | `SNDML_CONFIGS` - Configurations directory (excluded in .gitignore) |
 | configs/xxxxx/ | `SNDML_CONFIG` - Location of the xxxxx configuration |
-| configs/xxxxx/.sndml_profile | `SNDML_PROFILE` - [[Connection Profile]] for the xxxxx configuration |
+| configs/xxxxx/sndml.profile | `SNDML_PROFILE` - [[Connection Profile]] for the xxxxx configuration |
 | configs/xxxxx/yaml/ | Location of YAML files |
 | configs/xxxxx/metrics/ | Location of metrics files |
 | configs/xxxxx/log/ | Location of log files |
