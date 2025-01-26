@@ -4,6 +4,8 @@ SNDML can be configured using YAML. Refer to [[YAML Configuration]] and [[Option
 
 Beginning with version 3.4 there is a contributed app, DataPump, on the ServiceNow Developer Share Site which can be used to configure, schedule and monitor SNDML jobs. Refer to the Community Articles below. 
 
+Beginning with version 3.5, the latest version of the DataPump app is included in the latest [Release ZIP file](https://github.com/gflewis/sndml3/releases).
+
 ### Contents
 #### Tutorial
 * [[About]]
@@ -24,6 +26,8 @@ Beginning with version 3.4 there is a contributed app, DataPump, on the ServiceN
 * [[Non-admin]] - Using a ServiceNow account that does not have admin role
 * [[Domain Separation]] - Using a domain separated ServiceNow instance
 * [[FAQ]] - Frequently Asked Questions
+#### DataPump App (GitHub Pages) :new:
+* [Getting Started with ServiceNow DataPump](https://gflewis.github.io/sndml3/)
 #### DataPump App (ServiceNow Community Articles)
 * [Exporting to MySQL, Oracle or SQL Server with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=90628858db7f2010030d443039961918)
 * [Scheduling database exports with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=8574206cdbbb2010fb1e0b55ca9619d7)
