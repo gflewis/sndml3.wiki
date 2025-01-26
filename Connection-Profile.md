@@ -3,8 +3,6 @@ The **Connection Profile** is a properties file that contains credentials for co
 
 The file is specified with the `-p <filename>` or `--profile <filename>` command line option.
 
-    java -jar <jarfilename> -p <profilename> -y <yamlfilename>
-
 ## Release 3.5.x
 Beginning with release 3.5, the Connection Profile looks like this:
 
