@@ -20,10 +20,9 @@ Beginning with release 3.5, the Connection Profile looks like this:
     database.username=admin
     database.password=secret
 
-
-The loader uses a separate ServiceNow connection for communicating with the scoped app. 
-If you are using 3.5 but you are not using a scoped app (_i.e._ if you are using the YAML interface)
-then properties with an `app` prefix are ignored.
+Beginning with 3.5, the loader uses a separate ServiceNow connection for communicating with the scoped app. 
+If you are using 3.5 but you are **not** using a scoped app (_i.e._ if you are using the YAML interface)
+then properties with an `app` prefix may be omitted.
 
 The 3.5 Java code contains a property mapping function, which allows use of an old style property file.
 Details can be found in the file 
