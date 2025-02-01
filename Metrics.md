@@ -30,6 +30,15 @@ For additional information see [[Dates and Date Ranges]].
 ## Created since last run
 Some system tables do not have a `sys_updated_on` field because the records are never updated after their initial creation. For these tables you can use `created: last` to load records inserted since the last run.
 
+For example, to perform an incremental load of `sys_journal_field`, use the following:
+
+    metrics: journalfield.metrics
+    tables:
+    - {source: sys_journal_field, created: last}
+
+**Caution**: You must add an index on the field `sys_created_on` to the table `sys_journal_field`.
+Otherwise this scan could have severe performance implications.
+
 ## Incremental Deletes
 The `since: last` option can also be used with the `prune` action. The `prune` action reads `sys_audit_delete` to determine which records have been deleted.
 
