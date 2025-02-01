@@ -36,8 +36,9 @@ For example, to perform an incremental load of `sys_journal_field`, use the foll
     tables:
     - {source: sys_journal_field, created: last}
 
-**Caution**: You must add an index on the field `sys_created_on` to the table `sys_journal_field`.
-Otherwise this scan could have severe performance implications.
+> [!WARNING]  
+> You must add an index on the field `sys_created_on` to the table `sys_journal_field`.
+> Otherwise this scan could have severe performance implications.
 
 ## Incremental Deletes
 The `since: last` option can also be used with the `prune` action. The `prune` action reads `sys_audit_delete` to determine which records have been deleted.
