@@ -29,7 +29,7 @@ Refer to [[Actions]] for additional information.
 
 ### Columns
 
-Allows specification of a list of columns to be loaded. A restricted list of columns can significantly improve performance when loading large tables. Beginning in 3.4.0 this option will also affect target table creation. However, SNDML will **not** alter an existing target table.
+Allows specification of a list of columns to be loaded. A restricted list of columns can significantly improve performance when loading large tables. This option will also affect target table creation. However, SNDML will **NOT** alter an existing target table.
 
 You can specify either a comma delimited list or a space delimited list of names. (A space delimited list may be more convenient for YAML because it does not require you to put the argument in quotes.) The fields `sys_id`, `sys_created_on` and `sys_updated_on` are always included, regardless of whether or not they are explicitly included in the list.
 
@@ -91,7 +91,15 @@ Process all records created or updated since the specified date. The value is a 
     tables: 
     - {source: incident, since: start-24h} 
 
-For additional examples refer to [[Dates and Date Ranges]]. For information about incremental loads see [[Metrics]].
+For additional examples refer to [[Dates and Date Ranges]]. 
+
+#### Incremental Updates Example
+    # Load all records updated since the last run
+    metrics: incident.metrics
+    tables:
+    - {source: incident, since: last}
+
+For an explanation of incremental updates refer to [[Metrics]].
 
 ### Source
 Specify the name of the source table in ServiceNow. If not specified this will default to [Target](#target). You must specify either **Source** or **Target** (or both).
@@ -114,12 +122,6 @@ Only applicable for `action: execute`. Specifies the SQL statement to be execute
       source: incident
       target: incident
       created: [2017-08-01, 2017-09-01]
-
-### SQLAfter
-Deprecated since 3.4.0 (Use `action: execute` instead). Specify an SQL statement to be executed after the table is loaded. 
-
-### SQLBefore
-Deprecated since 3.4.0 (Use `action: execute` instead). Specify an SQL statement to be executed before the table is loaded. 
 
 ### Target
 Specify the name of the SQL table to be loaded. If not specified, this will default to [Source](#source). You must specify either **Source** or **Target** (or both).
