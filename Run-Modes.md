@@ -1,18 +1,22 @@
 ## Introduction
 When you run SNDML, you must specify two command line options.
-> `--profile` _filename_ 
+> `--profile` (_or_ `-p`) _filename_ 
 
 plus one of the following
-> --yaml  _filename_ \
-> --table  _tablename_ \
-> --scan \
-> --daemon \
-> --jobrun  _sys_id_\
-> --server
+> `--yaml` (_or_ `-y`) _filename_ \
+> `--table` (_or_ `-t`) _tablename_ \
+> `--scan` \
+> `--daemon` \
+> `--jobrun`  _sys_id_\
+> `--server`
 
 `--jobrun` and `--server` are new in version 3.5.
 
 ## Execution Modes
+
+> **Legend**\
+> 🟠 scoped app is NOT used &nbsp; 🟢 scoped app is required
+
 ### 🟠 `--yaml` _filename_
 Loads a list of tables as specified in  [[YAML Configuration]].
 
@@ -45,6 +49,3 @@ and also in the **Agent** configuration as shown here:
 
 <img width="800" alt="http_server_host2" src="https://github.com/user-attachments/assets/48897b5b-1ae6-4058-bb00-a0fb2df9f554">
 
-## Legend
-🟠 scoped app is NOT used\
-🟢 scoped app is required
