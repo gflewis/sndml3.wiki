@@ -1,5 +1,5 @@
 ## Overview
-Release 3.5 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the DataPump scoped app. The Java code has been significantly refactored. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.6 for now, since it has been stable for since June 2022.
+Release 3.5 is a significant upgrade to SNDML, and contains a number of enhancements to support a new release of the [DataPump scoped app](https://gflewis.github.io/sndml3/). The Java code has been significantly refactored. If you are exclusively using the YAML command line interface, then you may want to stick with 3.4.6 for now, since it has been stable since June 2022.
 
 ## Connection Profile
 3.5 introduces significant changes in the Connection Profile. The most significant change is that the app now uses two separate sets of credentials for connecting to the ServiceNow instance:
@@ -43,7 +43,9 @@ In 3.5 it will look like this:
     database.password=secret
     database.schema=sndm
 
-If you are not using the Scoped App, then your old connection profile should continue to work with 3.5.
+In order to maintain backwards compatibility with 3.4, the original property names remain available.
+The list of property default values and alternate names is maintained in the file
+[property_names.xml](https://github.com/gflewis/sndml3/blob/master/src/main/resources/property_names.xml).
 
 ## Scoped App Upgrade and new Command Line Options
 
