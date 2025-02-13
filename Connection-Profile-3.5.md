@@ -54,6 +54,11 @@ If the entire property value is enclosed in backticks, then it will be passed to
     database.password=`/usr/local/bin/lpass show --password my.database.password`
 
 ## List of Properties
+
+Alternate names are provided for some properties in order to maintain backwards compatibility with earlier versions of the code.
+The list of property default values and alternate names is maintained in the file
+[property_names.xml](https://github.com/gflewis/sndml3/blob/master/src/main/resources/property_names.xml).
+
 | Property Name | Alternate Name | Notes / Description |
 | ------------- | -------------- | --------------------|
 | `reader.instance` | `servicenow.instance` | Required. Name or URL of the ServiceNow instance from which data records will be retrieved. You can specify an instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
