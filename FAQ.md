@@ -4,8 +4,9 @@
 - [How do I get display values for reference fields?](#how-do-i-get-display-values-for-reference-fields)
 - [What happens if a new field is added to the ServiceNow source table?](#what-happens-if-a-new-field-is-added-to-the-servicenow-source-table)
 - [What if I do not want certain fields to be accessible?](#what-if-i-do-not-want-certain-fields-to-be-accessible)
-- [What if the name of a ServiceNow field is longer than the database field name limit?](#what-if-the-name-of-a-servicenow-field-is-longer-than-the-database-field-name-limit)
+- [Why are some records not loaded?](#why-are-some-records-not-loaded)
 - [Why are records with empty sys_created_on not loaded?](#why-are-records-with-empty-sys_created_on-not-loaded)
+- [What if the name of a ServiceNow field is longer than the database field name limit?](#what-if-the-name-of-a-servicenow-field-is-longer-than-the-database-field-name-limit)
 - [What can I do about timeout errors?](#what-can-i-do-about-timeout-errors)
 
 ### How can I keep my SQL table up to date without reloading everything?
@@ -36,9 +37,18 @@ When SNDML starts processing, it compares the list of fields in the source table
 
 Use `ALTER TABLE` to drop the columns.
 
-### What if the name of a ServiceNow field is longer than the database field name limit?
+### Why are some records not loaded?
 
-You can rename a field by editing the `fieldmaps` section of `sqltemplates.xml` as describe in [[Templates]].
+What is the meaning of this warning message? 
+> `Expected x rows but only processed y rows`
+
+This is usually related to ACLs, although it could also be caused by a Before Query Business Rule.
+
+As an example, I recently exported the table `cmdb_ci_service` and got this warning
+
+> `Expected 1576 rows but only processed 1571 rows`
+
+It turned out that a few of the rows were is other tables such as `cmdb_ci_service_business`, `cmdb_ci_service_technical` or `cmdb_ci_service_auto`, and `datapump.reader` account did not have access to these tables.
 
 ### Why are records with empty sys_created_on not loaded?
 
@@ -47,6 +57,10 @@ The default `created` range is `[void, start]`, which causes the loader to **not
     created: [void, void], filter: sys_created_onISEMPTY
 
 For additional details refer to [[Dates and Date Ranges]].
+
+### What if the name of a ServiceNow field is longer than the database field name limit?
+
+You can rename a field by editing the `fieldmaps` section of `sqltemplates.xml` as describe in [[Templates]].
 
 ### What can I do about timeout errors?
 
