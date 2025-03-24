@@ -61,16 +61,16 @@ The list of property default values and alternate names is maintained in the fil
 
 | Property Name | Alternate Name(s) | Notes / Description |
 | ------------- | ----------------- | --------------------|
-| `agent.backlog` | server.backlog, daemon.backlog | Maximum number of jobs that can be enqueued waiting for a thread. Applicable for `--daemon` or `--server`. Default is 60. |
-| `agent.workers` | server.threads, daemon.threads | Maximum number of jobs that can be processed concurrently. Additional jobs will wait until a thread becomes available. Applicable for `--daemon` or `--server`. Default is 4. |
-| `agent.shutdown_seconds` | server.shutdown_seconds, daemon.shutdown_seconds | Seconds that the `--daemon` or `--server` will wait before aborting worker threads. Default is 30. |
+| `agent.backlog` | server.backlog _or_ daemon.backlog | Maximum number of jobs that can be enqueued waiting for a thread. Applicable for `--daemon` or `--server`. Default is 60. |
+| `agent.workers` | server.threads _or_ daemon.threads | Maximum number of jobs that can be processed concurrently. Additional jobs will wait until a thread becomes available. Applicable for `--daemon` or `--server`. Default is 4. |
+| `agent.shutdown_seconds` | server.shutdown_seconds _or_ daemon.shutdown_seconds | Seconds that the `--daemon` or `--server` will wait before aborting worker threads. Default is 30. |
 | `app.agent` | daemon.agent | Name of the Agent as configured in the **DataPump** app. Required if using the **DataPump** app. |
 | `app.instance` | servicenow.instance | Required if using the **DataPump** app. Name or URL of the instance where the app is installed. |
 | `app.password` | servicenow.password | Required if `app.instance` is specified. |
 | `app.scope` | daemon.scope | Optional. Default is `x_108443_sndml`. |
 | `app.username` | servicenow.username | Required if `app.instance` is specified. |
 | `daemon.continue` |  | Controls whether or not the daemon will continue running after encountering an IO error in communication with ServiceNow or the database. If “true” then it writes an error to the log and goes back to sleep. If “false” (default) then it will immediately abort. |
-| `daemon.interval` |  | Recommended if using `--daemon`. Interval in seconds. Default is 120. |
+| `daemon.interval` |  | Recommended if using `--daemon`. Interval between scans in seconds. Default is 120. |
 | `database.autocreate` | datamart.autocreate | Causes tables in the SQL database to be created if they do not already exist. Defaults is "true". |
 | `database.dialect` | datamart.dialect | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the `drivers` element of the template and the JDBC prefix of the datamart URL. |
 | `database.password` | datamart.password | Required unless database is SQLite. |
@@ -81,7 +81,7 @@ The list of property default values and alternate names is maintained in the fil
 | `database.username` | datamart.username | Required unless database is SQLite. User name for the target database. |
 | `database.warn_on_truncate` | loader.warn_on_truncate | Causes a warning to be written to the log whenever a field is truncated when written to the database. Default is "true". |
 | `loader.metrics_folder` |  | The name of a directory where metrics files are located. If not specified, metric files are assumed to reside in the current working directory. For information refer to [[Metrics]]. |
-| `loader.pidfile` | daemon.pidfile, server.pidfile | If specified, then the process ID will be written to this file. This is used in conjunction with `--server` or `--daemon`. If you want to shut down the server then read the PID number from this file and send a `kill` signal to the PID. |
+| `loader.pidfile` | daemon.pidfile _or_ server.pidfile | If specified, then the process ID will be written to this file. This is used in conjunction with `--server` or `--daemon`. If you want to shut down the server then read the PID number from this file and send a `kill` signal to the PID. |
 | `loader.rescan_delay_millisec` |  | Number of milliseconds to pause before each rescan. Applicable for `--scan` or `--daemon`. |
 | `reader.domain` | servicenow.domain | For use in domain separated instances. This can be a single **sys_id** or a comma separated list of domains. Refer to [[Domain Separation]]. |
 | `reader.instance` | servicenow.instance | Required. Name or URL of the ServiceNow instance from which data records will be retrieved. You can specify an instance name (_e.g._ `dev12345`) or a URL (_e.g._ `https://dev12345.service-now.com`) |
@@ -92,4 +92,5 @@ The list of property default values and alternate names is maintained in the fil
 | `reader.verify_timezone` | servicenow.verify_timezone | Causes an exception to be thrown if the ServiceNow user time zone is not "GMT". If **false** then a warning is displayed. Default is **false**. |
 | `server.heartbeat_seconds` |  | Applicable if using `--server`. Interval in seconds that the HTTP server will send a heartbeat message to the scoped app confirming that it is still listening and that the `app` session is still active. Default is 300. Set to 0 to disable the heartbeat. |
 | `server.port` |  | Required if using `--server`. |
+
 
