@@ -36,7 +36,6 @@ In 3.5 it will look like this:
     app.username=datamart.agent
     app.password=secret
     app.agent=main
-    app.scope=x_108443_sndml
 
     database.url=jdbc:mysql://localhost/sndm
     database.username=admin
@@ -46,6 +45,7 @@ In 3.5 it will look like this:
 In order to maintain backwards compatibility with 3.4, the original property names remain available.
 The list of property default values and alternate names is maintained in the file
 [property_names.xml](https://github.com/gflewis/sndml3/blob/master/src/main/resources/property_names.xml).
+For more information on the Connection Profile refer to [[Connection Profile 3.5]].
 
 ## Scoped App Upgrade and new Command Line Options
 
