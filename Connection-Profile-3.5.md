@@ -4,7 +4,7 @@ The Connection Profile is a properties file that looks like this:
     app.instance=dev00000
     app.username=datapump.agent
     app.password=******
-    app.agent=demo
+    app.agent=main
 
     reader.instance=dev00000
     reader.username=datapump.reader
