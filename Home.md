@@ -11,24 +11,30 @@ Beginning with version 3.5 the latest version of the DataPump app is included in
 * [[About]]
 * [[Getting Started]] - Install and test the application using a MySQL database
 * [[YAML Configuration]]
+#### DataPump App (GitHub Pages) :new: 
+* [Getting Started with ServiceNow DataPump](https://gflewis.github.io/sndml3/)
 #### Reference
-* [[Connection Profile]]
-* [[Options]]
-* [[Actions]] - Update, Insert, Sync, _etc._
+* [[Release 3.5]]
+* [[Connection Profile 3.5]]
+* [[Run Modes]] (`--yaml`, `--table`, `--scan`, `--daemon`, `--server`)
+* [[Options]] (for use with YAML configuration)
+* [[Actions]] (`Update`, `Insert`, `Sync`, _etc._)
 * [[Dates and Date Ranges]]
 * [[Time Zone]]
 * [[Templates]]
-* [[Bash Scripts]]
+* [[Log4j2]]
 * [[JUnit]]
+* [[Bash Scripts]]
+
 #### Use Cases
 * [[Partition]] - Loading historical data from large tables
 * [[Metrics]] - Incremental loads since the last run
 * [[Non-admin]] - Using a ServiceNow account that does not have admin role
 * [[Domain Separation]] - Using a domain separated ServiceNow instance
 * [[FAQ]] - Frequently Asked Questions
-#### DataPump App (GitHub Pages) :new:
-* [Getting Started with ServiceNow DataPump](https://gflewis.github.io/sndml3/)
 #### DataPump App (ServiceNow Community Articles)
+_These articles are for 3.4, and have been superseded by the_ :new: _article above._
+
 * [Exporting to MySQL, Oracle or SQL Server with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=90628858db7f2010030d443039961918)
 * [Scheduling database exports with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=8574206cdbbb2010fb1e0b55ca9619d7)
 * [Optimizing database exports with DataPump](https://community.servicenow.com/community?id=community_article&sys_id=97a7e620db7760101cd8a345ca961916)
