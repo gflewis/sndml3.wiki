@@ -1,4 +1,5 @@
-SNDML3 uses [Apache Log4j2](https://logging.apache.org/log4j/2.x/) for logging. Sample Log4J2 configuration files can be found in the directory **/src/test/resources**.
+SNDML3 uses [Apache Log4j2](https://logging.apache.org/log4j/2.x/) for logging. Sample Log4J2 configuration files can be found in the directory 
+[/src/main/resources](https://github.com/gflewis/sndml3//blob/master/src/main/resources).
 
 For debugging, use the file `log4j2-debug.xml`. This file writes detailed diagnostic information to an external log file, the name of which is passed in via the system property `logFileName`. For example,
 
