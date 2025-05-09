@@ -15,7 +15,7 @@ The Connection Profile is a properties file that looks like this:
     database.username=admin
     database.password=******
 
-The connection profile is specified with the `-p` command line option.
+The connection profile is specified with the `-p` (or `--profile`) command line option.
 
 <pre>
 java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
@@ -24,10 +24,10 @@ java -jar sndm-3.<i>n.n</i>-mysql.jar -p <i>profile</i> -y <i>yamlfile</i>
 ## ServiceNow Connections
 Beginning with release 3.5, the loader uses two separate connections for communicating with the ServiceNow instance.
 If you have installed and are using the DataPump App, then it is recommended that you use two separate user accounts.
-* `reader` &mdash; These credentials are used to read data records from the instance. This account should be granted `snc_read_only` role, plus additional roles as required to access the records being exported.
+* `reader` &mdash; These credentials are used to read data records from the instance. This account should be granted `snc_read_only` role, plus additional roles as required to access the records being exported. This account also requires `soap_query`.
 * `app` &mdash; These credentials are used to connect to the DataPump App, but are not used to read data. This account should be granted `x_108443_sndml.daemon` role. This account is unnecessary if you are using the command line (YAML) loader.
 
-If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, you must insure that the account has read access to the following ServiceNow tables in order to create new SQL tables in the database:
+If you are **NOT** using the DataPump App, then you only need to specify a `reader` account.  However, you must insure that account has read access to the following ServiceNow tables in order to create new SQL tables in the database:
 * `sys_db_object`
 * `sys_dictionary`
 * `sys_glide_object` 
@@ -70,7 +70,7 @@ The list of property default values and alternate names is maintained in the fil
 | `app.scope` | daemon.scope | Optional. Default is `x_108443_sndml`. |
 | `app.username` | servicenow.username | Required if `app.instance` is specified. |
 | `daemon.continue` |  | Controls whether or not the daemon will continue running after encountering an IO error in communication with ServiceNow or the database. If “true” then it writes an error to the log and goes back to sleep. If “false” (default) then it will immediately abort. |
-| `daemon.interval` |  | Recommended if using `--daemon`. Interval between scans in seconds. Default is 120. |
+| `daemon.interval` |  | Recommended if using `--daemon`. Interval between scans in seconds. Default is 300. |
 | `database.autocreate` | datamart.autocreate | Causes tables in the SQL database to be created if they do not already exist. Defaults is "true". |
 | `database.dialect` | datamart.dialect | Specifies a section in the templates file. If not specified, the loader will infer the correct section using the `drivers` element of the template and the JDBC prefix of the datamart URL. |
 | `database.password` | datamart.password | Required unless database is SQLite. |
