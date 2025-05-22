@@ -17,10 +17,10 @@ plus one of the following
 > **Legend**\
 > 🟠 scoped app is NOT used &nbsp; 🟢 scoped app is required
 
-### 🟠 `--yaml` _filename_
+### 🟠 `--yaml` (_or_ `-y`) _filename_
 Loads a list of tables as specified in  [[YAML Configuration]].
 
-### 🟠 `--table` _tablename_
+### 🟠 `--table` (_or_ `-t`) _tablename_
 Simple table loader. This mode is not intended for production use since it provides limited options for configuring the table loader. However, it can be handy for testing connectivity or performing a quick load of a small table. You can optionally specify an encoded query with `--filter "encodedquery"`.
 
 ### 🟢 `--scan`
