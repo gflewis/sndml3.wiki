@@ -7,3 +7,6 @@ If you use SNDML with a non-admin ServiceNow account, then you must ensure that 
 * `sys_db_object`
 * `sys_dictionary`
 * `sys_glide_object` 
+
+You will also need to grant the following role:
+* `soap_query`
